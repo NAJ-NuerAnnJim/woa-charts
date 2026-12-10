@@ -1,0 +1,25 @@
+name "TR_v1b1" -- Trend Radar version 1 build 1
+pane sub
+
+strength = adx(14)
+bull = plusdi(14)
+bear = minusdi(14)
+diff = bull - bear
+
+volAvg = ema(volume, 20)
+volSpike = volume > volAvg * 1.4
+isStrong = strength >= 25
+
+pumpCond = isStrong * (diff > 0) * volSpike
+dumpCond = isStrong * (diff < 0) * volSpike
+pumpTrig = crossover(pumpCond, 0.5)
+dumpTrig = crossover(dumpCond, 0.5)
+
+hline 25 color gold
+hline 0 color dim
+
+plot diff title "Side" color iff(diff > 0, green, red) width 2 style histogram
+plot strength title "Power" color iff(strength >= 25, gold, dim) width 2 style line
+
+label pumpTrig text "PUMP" color green at high
+label dumpTrig text "DUMP" color red at low

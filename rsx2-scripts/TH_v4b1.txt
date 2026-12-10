@@ -1,0 +1,50 @@
+name "TH_v4b1" -- Trade Helper version 4 build 1
+pane price
+
+fast = dema(close, 9)
+slow = ema(close, 21)
+avgPrice = vwap(30)
+
+mid = ema(close, 20)
+dev = stdev(close, 20)
+upper = mid + dev * 2.1
+lower = mid - dev * 2.1
+
+stopLine = supertrend(2.6, 10)
+trendDir = supertrenddir(2.6, 10)
+
+trendStr = adx(14)
+rsiVal = rsi(close, 14)
+zScore = norm(close, 20)
+
+isSideway = trendStr < 26
+lowZ = zScore < -1.8
+lowRsi = rsiVal < 32
+highZ = zScore > 1.8
+highRsi = rsiVal > 68
+
+buySig = crossover(trendDir, 0)
+sellSig = crossunder(trendDir, 0)
+
+dipCond = isSideway * lowZ * lowRsi
+topCond = isSideway * highZ * highRsi
+dipSig = crossover(dipCond, 0.5)
+topSig = crossover(topCond, 0.5)
+
+fedDay = fomcdays == 0
+fedSig = crossover(fedDay, 0.5)
+
+cloud fast slow
+
+plot fast title "Fast" color cyan width 1 style line
+plot slow title "Slow" color blue width 1 style line
+plot stopLine title "Stop" width 2 style fill
+plot upper title "High" color dim width 1 style line
+plot lower title "Low" color dim width 1 style line
+plot avgPrice title "VWAP" color iff(fedbias < 0, gold, white) width 2 style line
+
+label buySig text "BUY" color green at low
+label sellSig text "SELL" color red at high
+label dipSig text "DIP" color cyan at low
+label topSig text "TOP" color gold at high
+label fedSig text "FED" color purple at high

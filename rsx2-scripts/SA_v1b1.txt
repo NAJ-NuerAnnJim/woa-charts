@@ -1,0 +1,17 @@
+name "SA_v1b1" -- Snap Alert version 1 build 1
+pane price
+
+trueMid = median(close, 21)
+upRun = rising(close, 4)
+dnRun = falling(close, 4)
+shockBar = tr() > atr(14) * 2.3
+
+upExhaust = crossover(upRun, 0.5)
+dnExhaust = crossover(dnRun, 0.5)
+shockTrig = crossover(shockBar, 0.5)
+
+plot trueMid title "TrueMid" color cyan width 1 style line
+
+label dnExhaust text "4x DOWN" color green at low
+label upExhaust text "4x UP" color red at high
+label shockTrig text "SPIKE" color gold at high

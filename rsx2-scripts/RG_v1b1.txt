@@ -1,0 +1,19 @@
+name "RG_v1b1" -- Risk Guard version 1 build 1
+pane price
+
+vol = atr(14)
+base = ema(close, 10)
+
+tpLong = base + vol * 3.0
+slLong = base - vol * 1.5
+slShort = base + vol * 1.5
+
+avgVol = sma(vol, 30)
+highRisk = vol > avgVol * 1.6
+riskTrig = crossover(highRisk, 0.5)
+
+plot tpLong title "TP_2R" color green width 1 style line
+plot slLong title "SL_Buy" color red width 2 style line
+plot slShort title "SL_Sell" color gold width 1 style line
+
+label riskTrig text "HIGH RISK" color gold at high

@@ -1,0 +1,25 @@
+name "TRB_v1b1" -- Trend Ribbon version 1 build 1
+pane price
+
+t1 = tema(close, 8)
+t2 = ema(close, 21)
+t3 = ema(close, 50)
+t4 = sma(close, 100)
+
+bullAlign = (t1 > t2) * (t2 > t3) * (t3 > t4)
+bearAlign = (t1 < t2) * (t2 < t3) * (t3 < t4)
+
+bullStart = crossover(bullAlign, 0.5)
+bearStart = crossover(bearAlign, 0.5)
+
+cloud t1 t2
+cloud t2 t3
+cloud t3 t4
+
+plot t1 title "T8" color cyan width 1 style line
+plot t2 title "E21" color blue width 1 style line
+plot t3 title "E50" color gold width 2 style line
+plot t4 title "S100" color white width 2 style line
+
+label bullStart text "UP TREND" color green at low
+label bearStart text "DN TREND" color red at high

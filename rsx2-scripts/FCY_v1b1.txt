@@ -1,0 +1,23 @@
+name "FCY_v1b1" -- FOMC Cycle version 1 build 1
+pane sub
+
+daysLeft = fomcdays
+preEvent = (daysLeft <= 2) * (daysLeft > 0)
+eventDay = daysLeft == 0
+
+trueRng = tr()
+volRank = percentrank(trueRng, 50)
+eventBar = iff(eventDay > 0.5, volRank, 0)
+
+preTrig = crossover(preEvent, 0.5)
+eventTrig = crossover(eventDay, 0.5)
+
+hline 80 color red
+hline 20 color green
+
+plot volRank title "VolPct" color iff(daysLeft <= 2, gold, cyan) width 2 style histogram
+plot eventBar title "FOMC" color purple width 3 style histogram
+plot daysLeft title "Days" color white width 2 style line
+
+label preTrig text "PRE-FOMC" color gold at high
+label eventTrig text "FOMC DAY" color purple at high

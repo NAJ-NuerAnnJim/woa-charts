@@ -1,0 +1,20 @@
+name "BM_v3b1" -- Bounce Meter version 3 build 1
+pane sub
+
+rawZ = norm(close, 20)
+wave = ema(rawZ, 3)
+signal = ema(wave, 5)
+power = wave - signal
+
+trendStr = adx(14)
+isSideway = trendStr < 25
+
+hline 2 color red
+hline 0 color dim
+hline -2 color green
+
+cloud wave signal
+
+plot power title "Power" color iff(power > 0, green, red) width 2 style histogram
+plot wave title "Wave" color iff(isSideway > 0.5, cyan, gold) width 2 style line
+plot signal title "Avg" color dim width 1 style line

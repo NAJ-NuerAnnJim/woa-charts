@@ -1,0 +1,27 @@
+name "TCM_v1b1" -- Trend Compass version 1 build 1
+pane sub
+
+diDiff = plusdi(14) - minusdi(14)
+adxVal = adx(14)
+
+s20 = iff(close > ema(close, 20), 15, -15)
+s50 = iff(close > ema(close, 50), 15, -15)
+s100 = iff(close > sma(close, 100), 20, -20)
+
+rawScore = clamp(diDiff + s20 + s50 + s100, -100, 100)
+score = ema(rawScore, 3)
+sig = ema(score, 6)
+strong = adxVal >= 22
+
+bullFlip = crossover(score, 0)
+bearFlip = crossunder(score, 0)
+
+hline 50 color dim
+hline 0 color white
+hline -50 color dim
+
+plot score title "Score" color iff(score >= 0, green, red) width 3 style histogram
+plot sig title "Avg" color iff(strong, gold, cyan) width 2 style line
+
+label bullFlip text "BULL" color green at low
+label bearFlip text "BEAR" color red at high

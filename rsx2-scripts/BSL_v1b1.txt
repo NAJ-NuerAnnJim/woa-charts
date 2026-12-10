@@ -1,0 +1,27 @@
+name "BSL_v1b1" -- Buy Sell Lines version 1 build 1
+pane price
+
+baseHigh = ema(high, 14)
+baseLow = ema(low, 14)
+vol = atr(14)
+
+sellLine = baseHigh + vol * 1.1
+buyLine = baseLow - vol * 1.1
+midLine = (sellLine + buyLine) / 2
+
+touchBuy = low <= buyLine
+bounceUp = close > open
+rawBuy = (touchBuy * bounceUp) + crossover(close, buyLine)
+buyTrig = crossover(rawBuy, 0.5)
+
+touchSell = high >= sellLine
+rejectDown = close < open
+rawSell = (touchSell * rejectDown) + crossunder(close, sellLine)
+sellTrig = crossover(rawSell, 0.5)
+
+plot sellLine title "Sell" color red width 2 style line
+plot midLine title "Mid" color dim width 1 style line
+plot buyLine title "Buy" color green width 2 style line
+
+label buyTrig text "BUY" color green at low
+label sellTrig text "SELL" color red at high

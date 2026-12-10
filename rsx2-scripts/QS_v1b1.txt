@@ -1,0 +1,23 @@
+name "QS_v1b1" -- Quick Scalp version 1 build 1
+pane price
+
+fast = hma(close, 5)
+micro = ema(close, 12)
+wr = willr(7)
+
+bullBar = close > open
+bearBar = close < open
+
+scalpBuy = (wr < -80) * bullBar * (close > fast)
+scalpSell = (wr > -20) * bearBar * (close < fast)
+
+buyTrig = crossover(scalpBuy, 0.5)
+sellTrig = crossover(scalpSell, 0.5)
+
+cloud fast micro
+
+plot fast title "H5" color cyan width 2 style line
+plot micro title "E12" color blue width 1 style line
+
+label buyTrig text "SCALP +" color green at low
+label sellTrig text "SCALP -" color red at high

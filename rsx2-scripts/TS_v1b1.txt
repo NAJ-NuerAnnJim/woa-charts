@@ -1,0 +1,12 @@
+name "TS_v1b1" -- Trend Speed version 1 build 1
+pane sub
+
+rawSpd = roc(close, 5)
+speed = ema(rawSpd, 3)
+prevSpd = shift(speed, 1)
+accel = speed - prevSpd
+
+hline 0 color dim
+
+plot speed title "Speed" color iff(speed >= 0, green, red) width 2 style histogram
+plot accel title "Accel" color cyan width 1 style line

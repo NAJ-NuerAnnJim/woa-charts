@@ -1,0 +1,46 @@
+name "PS_v2b1" -- Profit Shield version 2 build 1
+pane price
+
+-- 1. Core Trend & Trailing Shield
+fastTrend = hma(close, 16)
+slowTrend = ema(close, 34)
+shield = supertrend(2.4, 10)
+dir = supertrenddir(2.4, 10)
+
+-- 2. Smart Profit Lock Line (Tighter Trailing Floor)
+vol = atr(10)
+fastEma = ema(close, 9)
+bullLock = max(shield, fastEma - vol * 1.1)
+bearLock = min(shield, fastEma + vol * 1.1)
+smartLock = iff(dir > 0, bullLock, bearLock)
+
+-- 3. Multi-Factor Trend Confirmation (Anti-Chop)
+adxVal = adx(14)
+diBull = plusdi(14) > minusdi(14)
+trendOk = (dir > 0) * (fastTrend > slowTrend) * (adxVal >= 20) * diBull
+
+-- 4. Smart Entry, Pullback & Overextension Logic
+rsiVal = rsi(close, 14)
+zVal = norm(close, 20)
+
+holdStart = crossover(trendOk, 0.5)
+takeProfit = crossunder(dir, 0)
+
+dipCond = trendOk * (low <= fastTrend) * (close > open) * (rsiVal < 65)
+addSig = crossover(dipCond, 0.5)
+
+trimCond = (dir > 0) * (zVal > 2.1) * (rsiVal > 74)
+trimSig = crossover(trimCond, 0.5)
+
+-- 5. Visuals & Smart Labels
+cloud fastTrend slowTrend
+
+plot fastTrend title "Trend" color iff(dir > 0, green, red) width 2 style line
+plot slowTrend title "Base" color dim width 1 style line
+plot smartLock title "Lock" color iff(dir > 0, cyan, gold) width 1 style line
+plot shield title "Shield" width 2 style fill
+
+label holdStart text "HOLD" color green at low
+label addSig text "ADD" color cyan at low
+label trimSig text "TRIM" color gold at high
+label takeProfit text "EXIT" color red at high

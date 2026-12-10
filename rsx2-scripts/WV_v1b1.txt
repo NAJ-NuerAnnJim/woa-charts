@@ -1,0 +1,17 @@
+name "WV_v1b1" -- Whale Volume version 1 build 1
+pane sub
+
+avgVol = sma(volume, 20)
+ratio = volume / max(avgVol, 1)
+isBull = close >= open
+isWhale = ratio >= 2.0
+whaleBar = iff(isWhale, ratio, 0)
+whaleTrig = crossover(isWhale, 0.5)
+
+hline 2 color gold
+hline 1 color dim
+
+plot ratio title "Vol" color iff(isBull, green, red) width 3 style histogram
+plot whaleBar title "Whale" color gold width 4 style histogram
+
+label whaleTrig text "WHALE" color gold at high

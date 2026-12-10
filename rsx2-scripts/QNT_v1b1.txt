@@ -1,0 +1,25 @@
+name "QNT_v1b1" -- Quantum Chaos Engine version 1 build 1
+pane sub
+
+prevClose = max(shift(close, 1), 0.0001)
+logRet = log(close / prevClose)
+
+drift = ema(logRet, 14) * 14
+diffusion = sqrt(max(variance(logRet, 14), 0.0001)) * sqrt(14)
+
+ratio = clamp(drift / max(diffusion, 0.0001), -3, 3)
+chaos = ema(ratio, 3)
+
+absChaos = abs(chaos)
+isRandom = absChaos < 0.6
+randBar = iff(isRandom > 0.5, chaos, 0)
+orderTrig = crossover(absChaos, 1.0)
+
+hline 1 color green
+hline 0 color dim
+hline -1 color red
+
+plot chaos title "Chaos" color iff(chaos >= 0, green, red) width 2 style histogram
+plot randBar title "Noise" color dim width 3 style histogram
+
+label orderTrig text "ORDER!" color cyan at high

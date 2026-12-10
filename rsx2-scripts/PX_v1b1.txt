@@ -1,0 +1,16 @@
+name "PX_v1b1" -- Price Box version 1 build 1
+pane price
+
+boxTop = highest(high, 20)
+boxBot = lowest(low, 20)
+boxMid = donchianmid(20)
+
+breakUp = crossover(close, shift(boxTop, 1))
+breakDn = crossunder(close, shift(boxBot, 1))
+
+plot boxTop title "Top" color red width 1 style line
+plot boxMid title "Mid" color dim width 1 style line
+plot boxBot title "Floor" color green width 1 style line
+
+label breakUp text "BREAK UP" color green at low
+label breakDn text "BREAK DN" color red at high

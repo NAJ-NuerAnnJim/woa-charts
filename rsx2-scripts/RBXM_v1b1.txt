@@ -1,0 +1,20 @@
+name "RBXM_v1b1" -- RBX Macro version 1 build 1
+pane sub
+
+rate = fedrate
+cpi = inflation
+realRate = rate - cpi
+
+rateChg = change(rate, 1) != 0
+cpiChg = change(cpi, 1) != 0
+fomcNow = crossover(fomcdays == 0, 0.5)
+
+hline 0 color dim
+
+plot rate title "Rate" color gold width 2 style line
+plot cpi title "CPI" color red width 2 style line
+plot realRate title "Gap" color iff(realRate >= 0, cyan, purple) width 2 style histogram
+
+label rateChg text "RATE" color gold at high
+label cpiChg text "CPI" color red at high
+label fomcNow text "FOMC" color purple at low

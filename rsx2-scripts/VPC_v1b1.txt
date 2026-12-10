@@ -1,0 +1,18 @@
+name "VPC_v1b1" -- Volume Price Correlation version 1 build 1
+pane sub
+
+pvCorr = correl(close, volume, 20)
+vwCorr = correl(close, vwap(20), 20)
+smoothPv = ema(pvCorr, 3)
+
+fakeMove = (roc(close, 5) > 1.5) * (smoothPv < -0.35)
+trapTrig = crossover(fakeMove, 0.5)
+
+hline 0.5 color green
+hline 0 color dim
+hline -0.5 color red
+
+plot smoothPv title "PV_Corr" color iff(smoothPv >= 0, green, red) width 2 style histogram
+plot vwCorr title "VW_Corr" color cyan width 2 style line
+
+label trapTrig text "DIV TRAP" color gold at high
