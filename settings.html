@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings | NAJ - WoA</title>
+    <title>Settings | NAJ Hub</title>
     <link rel="icon" type="image/png" href="web-data/picture/Logoicon1.png">
     <script>
         if (localStorage.getItem("app_theme") === "dark") {
@@ -21,7 +21,7 @@
             <div class="topbar-left">
                 <a href="index.html" class="logo">
                     <img src="web-data/picture/Logoicon1.png" alt="Logo">
-                    <span id="logoText" class="logo-text">NAJ - WoA Charts</span>
+                    <span id="logoText" class="logo-text">NAJ Hub</span>
                 </a>
             </div>
 
@@ -40,9 +40,11 @@
 
         <div class="menu-card">
             <h2>Menu</h2>
-            <button onclick="navigateTo('index.html')" style="--menu-index: 0;">WoA Charts</button>
-            <button onclick="navigateTo('credits.html')" style="--menu-index: 1;">Credits</button>
-            <button onclick="navigateTo('settings.html')" class="settings-btn" title="Settings" aria-label="Settings" style="--menu-index: 2;">
+            <button onclick="navigateTo('index.html')" style="--menu-index: 0;">Home</button>
+            <button onclick="navigateTo('charts.html')" style="--menu-index: 1;">WoA Charts</button>
+            <button onclick="navigateTo('rsx2.html')" style="--menu-index: 2;">RSX2 Tools</button>
+            <button onclick="navigateTo('credits.html')" style="--menu-index: 3;">Credits</button>
+            <button onclick="navigateTo('settings.html')" class="settings-btn" title="Settings" aria-label="Settings" style="--menu-index: 4;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -64,7 +66,7 @@
             <!-- Section 1: Appearance -->
             <section class="settings-card reveal-section" style="--stagger-delay: 75ms;">
                 <h2 class="settings-section-title">Appearance</h2>
-
+                
                 <div class="setting-item">
                     <div class="setting-info">
                         <span class="setting-title">Dark Mode</span>
@@ -133,15 +135,16 @@
                     <img src="web-data/picture/Logoicon1.png" alt="Logo">
                     <span>NAJ</span>
                 </a>
-                <p class="footer-desc">WoA charts hub. You can find the latest charts and updates here.</p>
+                <p class="footer-desc">Multi-game utility &amp; reference hub for WoA and RSX2.</p>
             </div>
 
             <div class="footer-links-group">
                 <div class="footer-col">
-                    <h4>Quick Links</h4>
+                    <h4>Games &amp; Pages</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="charts.html">Charts</a></li>
+                        <li><a href="index.html">Home Hub</a></li>
+                        <li><a href="charts.html">WoA Charts</a></li>
+                        <li><a href="rsx2.html">RSX2 Tools</a></li>
                         <li><a href="credits.html">Credits</a></li>
                         <li><a href="settings.html">Settings</a></li>
                     </ul>
@@ -184,7 +187,6 @@
                 }, 1800);
             };
 
-            // 1. ซิงค์สถานะปุ่ม Toggle จาก localStorage
             const syncUIWithStorage = () => {
                 const isDark = (localStorage.getItem("app_theme") || "light") === "dark";
                 const isAnim = localStorage.getItem("setting_enableAnimation") !== "false";
@@ -199,14 +201,12 @@
 
             syncUIWithStorage();
 
-            // เปิดตัวแต่ละส่วนอย่างนุ่มนวลแบบ Staggered Delay
             requestAnimationFrame(() => {
                 setTimeout(() => {
                     revealSections.forEach((sec) => sec.classList.add("is-revealed"));
                 }, 85);
             });
 
-            // 2. Event Listeners สำหรับสวิตช์แต่ละตัว
             toggleDarkMode.addEventListener("change", (e) => {
                 const theme = e.target.checked ? "dark" : "light";
                 localStorage.setItem("app_theme", theme);
@@ -221,7 +221,6 @@
                 showToast(e.target.checked ? "Animations enabled" : "Animations disabled");
             });
 
-            // 3. จัดการ Modal คืนค่าเริ่มต้น (Reset)
             const resetModal = document.getElementById("resetConfirmModal");
             const openResetModalBtn = document.getElementById("openResetModalBtn");
             const closeResetModal = document.getElementById("closeResetModal");

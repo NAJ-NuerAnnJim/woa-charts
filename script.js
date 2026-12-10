@@ -92,10 +92,10 @@ function initLogoHover() {
     };
 
     logoSpan.addEventListener("mouseenter", () => {
-        smoothSwapText("NAJ - World of Airport Charts");
+        smoothSwapText("NAJ - Multi-Game Utility Hub");
     });
     logoSpan.addEventListener("mouseleave", () => {
-        smoothSwapText("NAJ - WoA Charts");
+        smoothSwapText("NAJ Hub");
     });
 }
 
@@ -371,3 +371,19 @@ function hidePassword(inputId, btn) {
         btn.textContent = "O";
     }
 }
+
+const CODE_FONT_MAP = {
+    jetbrains: "'JetBrains Mono', monospace",
+    firacode: "'Fira Code', monospace",
+    sourcecode: "'Source Code Pro', monospace",
+    ibmplex: "'IBM Plex Mono', monospace",
+    system: "Consolas, Monaco, 'Courier New', monospace"
+};
+
+function applyCodeFontSetting(fontKey) {
+    const selected = CODE_FONT_MAP[fontKey] || CODE_FONT_MAP.jetbrains;
+    document.documentElement.style.setProperty("--code-font", selected);
+}
+
+// โหลดค่าทันทีเมื่อเปิดหน้าเว็บ
+applyCodeFontSetting(localStorage.getItem("setting_codeFont") || "jetbrains");

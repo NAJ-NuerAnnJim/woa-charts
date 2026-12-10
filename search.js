@@ -1,6 +1,6 @@
 /**
- * Global Search Engine for NAJ - WoA Charts
- * ค้นหาได้ทั้ง Pages, Settings (พร้อมปุ่มสลับค่าทันที), Credits และ Airport Charts ทั้งหมด
+ * Global Search Engine for NAJ Hub
+ * ค้นหาได้ทั้ง Pages, RSX2 Tools, Settings (พร้อมปุ่มสลับค่าทันที), Credits และ Airport Charts ทั้งหมด
  */
 (function () {
     "use strict";
@@ -176,7 +176,7 @@
         const q = query.toLowerCase().trim();
         if (q.length < 3) return null;
 
-        const wordRegex = /[a-zA-ZÀ-ÿ0-9ก-๙]+/g;
+        const wordRegex = /[a-zA-ZÀ-ÿ0-9ก-๙_]+/g;
         let match;
         while ((match = wordRegex.exec(text)) !== null) {
             const word = match[0].toLowerCase();
@@ -307,42 +307,36 @@
     }
 
     // ==========================================
-    // 3. SITE-WIDE SEARCH INDEX (PAGES, SETTINGS, INFO, CHARTS)
+    // 3. SITE-WIDE SEARCH INDEX (PAGES, RSX2, SETTINGS, INFO, CHARTS)
     // ==========================================
-    function detectChartsDirectoryUrl() {
-        // ตรวจสอบจากเมนูในหน้าปัจจุบันว่าแยกหน้า charts.html หรือใช้ index.html เป็นหน้าหลัก
-        const hasDedicatedChartsLink = Boolean(
-            document.querySelector('.menu-card button[onclick*="charts.html"], a[href="charts.html"]')
-        );
-        return hasDedicatedChartsLink ? "charts.html" : "index.html";
-    }
-
     function buildStaticSearchItems() {
-        const chartsDirUrl = detectChartsDirectoryUrl();
-        const items = [];
-
-        // --- PAGES ---
-        if (chartsDirUrl === "charts.html") {
-            items.push({
+        return [
+            {
                 category: "Pages",
                 type: "page",
                 badge: "PAGE",
-                title: "Home",
-                subtitle: "Featured airport previews & quick overview",
+                title: "Home Hub",
+                subtitle: "Multi-game hub overview (WoA & RSX2)",
                 href: "index.html",
-                keywords: "home main overview preview carousel featured หน้าแรก หน้าหลัก"
-            });
-        }
-
-        items.push(
+                keywords: "home hub main games woa rsx2 หน้าแรก หน้าหลัก ศูนย์รวมเกม"
+            },
             {
                 category: "Pages",
                 type: "page",
                 badge: "PAGE",
                 title: "WoA Charts Directory",
                 subtitle: "Browse all airport ground charts & taxi layouts",
-                href: chartsDirUrl,
-                keywords: "charts directory airport list taxiway stand map ตารางสนามบิน ผังสนามบิน รายชื่อสนามบิน"
+                href: "charts.html",
+                keywords: "woa charts directory airport list taxiway stand map ตารางสนามบิน ผังสนามบิน รายชื่อสนามบิน"
+            },
+            {
+                category: "Pages",
+                type: "page",
+                badge: "PAGE",
+                title: "RSX2 Trading Tools",
+                subtitle: "Main chart overlays, sub-chart indicators & trading scripts",
+                href: "rsx2.html",
+                keywords: "rsx2 trading tools script indicator overlay subchart เทรด สคริปต์ กราฟ"
             },
             {
                 category: "Pages",
@@ -351,7 +345,7 @@
                 title: "Credits & Disclaimer",
                 subtitle: "Chart sources (WoA Info), usage policy & developer info",
                 href: "credits.html",
-                keywords: "credits source woainfo disclaimer policy github edwardmarico เครดิต แหล่งที่มา ผู้พัฒนา"
+                keywords: "credits source woainfo disclaimer policy github naj เครดิต แหล่งที่มา ผู้พัฒนา"
             },
             {
                 category: "Pages",
@@ -361,11 +355,8 @@
                 subtitle: "Customize theme, animations & reset preferences",
                 href: "settings.html",
                 keywords: "settings preferences options config appearance system ตั้งค่า การตั้งค่า ตัวเลือก"
-            }
-        );
-
-        // --- SETTINGS & QUICK ACTIONS ---
-        items.push(
+            },
+            // --- SETTINGS & QUICK ACTIONS ---
             {
                 category: "Settings",
                 type: "setting",
@@ -417,11 +408,8 @@
                 subtitle: "System & Data • Restore default preferences",
                 href: "settings.html?highlight=reset",
                 keywords: "reset all settings default clear data restore factory รีเซ็ต คืนค่าเริ่มต้น ล้างการตั้งค่า"
-            }
-        );
-
-        // --- CREDITS / INFO SECTIONS ---
-        items.push(
+            },
+            // --- CREDITS / INFO SECTIONS ---
             {
                 category: "Info & Credits",
                 type: "info",
@@ -444,14 +432,38 @@
                 category: "Info & Credits",
                 type: "info",
                 badge: "INFO",
-                title: "Developer & Contact (EdwardMarico)",
+                title: "Developer & Contact (NAJ Team)",
                 subtitle: "Credits • GitHub repository & email contact",
                 href: "credits.html?highlight=developer",
-                keywords: "edwardmarico github email contact developer ผู้พัฒนา ติดต่อ"
+                keywords: "naj team github email contact developer ผู้พัฒนา ติดต่อ"
             }
-        );
+        ];
+    }
 
-        return items;
+    async function loadRsx2SearchItems() {
+        try {
+            const response = await fetch("rsx2-data.json");
+            if (!response.ok) return [];
+            const parsed = await response.json();
+            if (!Array.isArray(parsed)) return [];
+
+            return parsed.map((tool) => {
+                const shortName = (tool.shortName || "TOOL").trim();
+                const fullName = (tool.fullName || shortName).trim();
+                const catLabel = (tool.category || "main") === "sub" ? "Sub-Chart / Helper" : "Main Chart Overlay";
+                return {
+                    category: "RSX2 Tools",
+                    type: "taxi",
+                    badge: shortName,
+                    title: fullName,
+                    subtitle: `RSX2 • ${catLabel}`,
+                    href: `rsx2.html?tool=${encodeURIComponent(shortName)}`,
+                    keywords: `rsx2 ${shortName} ${fullName} ${tool.description || ""} script indicator`
+                };
+            });
+        } catch {
+            return [];
+        }
     }
 
     function normalizeAirportCharts(airport) {
@@ -487,7 +499,6 @@
                 const charts = normalizeAirportCharts(airport);
                 const subNames = charts.map((c) => c.name).join(" ");
 
-                // รายการหลักของสนามบิน
                 searchItems.push({
                     category: "Airport Charts",
                     type: "airport",
@@ -499,7 +510,6 @@
                     keywords: `${iata} ${name} ${location} ${subNames} airport chart สนามบิน`
                 });
 
-                // ถ้าสนามบินมีหลายผัง Taxi ให้ค้นหาผังย่อยได้โดยตรงด้วย
                 if (charts.length > 1) {
                     charts.forEach((chartItem, idx) => {
                         searchItems.push({
@@ -523,7 +533,7 @@
     }
 
     // ==========================================
-    // 4. DEEP-LINK HIGHLIGHT HANDLER (FOR SETTINGS & CREDITS)
+    // 4. DEEP-LINK HIGHLIGHT HANDLER
     // ==========================================
     function handleIncomingHighlight() {
         const params = new URLSearchParams(window.location.search);
@@ -536,7 +546,7 @@
             "reset": ["reset all settings", "reset"],
             "source": ["airport charts source", "woa info"],
             "policy": ["non-commercial", "use policy"],
-            "developer": ["website development", "edwardmarico"]
+            "developer": ["website development", "naj team"]
         };
 
         const searchTerms = keywordMap[targetKey] || [targetKey];
@@ -575,7 +585,7 @@
                 <input
                     type="text"
                     id="topbarSearchInput"
-                    placeholder="Search airports, pages, settings... ( / )"
+                    placeholder="Search games, charts, RSX2 tools..."
                     autocomplete="off"
                     aria-label="Search site"
                     aria-expanded="false"
@@ -592,7 +602,6 @@
     const searchListeners = new Set();
     let cachedRawAirports = [];
 
-    // เปิด API ให้หน้าอื่นๆ (เช่น charts_2.html) เรียกใช้ฟังก์ชันค้นหาและไฮไลท์ร่วมกันได้
     window.NAJSearch = {
         scoreTextFields,
         buildHighlightedFragment,
@@ -614,15 +623,15 @@
         const clearSearchBtn = document.getElementById("clearSearchBtn");
         const searchDropdown = document.getElementById("searchDropdown");
 
-        // อัปเดต placeholder ให้สื่อว่าหาได้ทุกอย่าง
         if (searchInput) {
-            searchInput.placeholder = "Search airports, pages, settings...";
+            searchInput.placeholder = "Search games, charts, RSX2 tools...";
         }
 
         const staticItems = buildStaticSearchItems();
         const { rawAirports, searchItems: airportItems } = await loadAirportSearchItems();
+        const rsx2Items = await loadRsx2SearchItems();
         cachedRawAirports = rawAirports;
-        const allSearchItems = [...staticItems, ...airportItems];
+        const allSearchItems = [...staticItems, ...rsx2Items, ...airportItems];
 
         let activeDropdownIndex = -1;
         let currentDropdownLinks = [];
@@ -684,7 +693,6 @@
             }
         });
 
-        // ซ่อนช่องค้นหานุ่มนวลเมื่อเปิด Hamburger Menu
         const hamburgerMenu = document.getElementById("hamburgerMenu");
         if (hamburgerMenu) {
             let menuSyncTimer = null;
@@ -770,9 +778,8 @@
             `;
             searchDropdown.appendChild(header);
 
-            // จัดกลุ่มตามหมวดหมู่ (Pages, Settings, Info & Credits, Airport Charts) สูงสุด 10 รายการ
             const topMatches = matched.slice(0, 10);
-            const categoryOrder = ["Pages", "Settings", "Info & Credits", "Airport Charts"];
+            const categoryOrder = ["Pages", "RSX2 Tools", "Settings", "Info & Credits", "Airport Charts"];
             let itemAnimIndex = 0;
 
             categoryOrder.forEach((catName) => {
@@ -818,7 +825,6 @@
                     leftWrap.append(badgeEl, textWrap);
                     itemLink.appendChild(leftWrap);
 
-                    // ปุ่มสลับค่าด่วนสำหรับ Settings (เช่น Dark Mode / Animations)
                     if (typeof item.onQuickAction === "function") {
                         const quickBtn = document.createElement("button");
                         quickBtn.type = "button";
@@ -829,7 +835,6 @@
                             e.preventDefault();
                             e.stopPropagation();
                             item.onQuickAction();
-                            // อัปเดตข้อความสถานะใน Dropdown ทันที
                             subSpan.replaceChildren(
                                 buildHighlightedFragment(item.getSubtitle(), query)
                             );
@@ -935,13 +940,11 @@
 
         clearSearchBtn.addEventListener("click", clearSearch);
 
-        // ปุ่ม Reset ในหน้า Directory (ถ้ามี)
         const resetSearchStateBtn = document.getElementById("resetSearchStateBtn");
         if (resetSearchStateBtn) {
             resetSearchStateBtn.addEventListener("click", clearSearch);
         }
 
-        // คีย์ลัด "/" หรือ "Ctrl + K" เพื่อเปิดช่องค้นหาจากทุกที่ในหน้าเว็บ
         document.addEventListener("keydown", (e) => {
             const activeTag = document.activeElement?.tagName;
             const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA" || document.activeElement?.isContentEditable;

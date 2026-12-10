@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSX2 Trading Tools | NAJ Hub</title>
+    <link rel="icon" type="image/png" href="web-data/picture/Logoicon1.png">
+    <!-- โหลดฟอนต์เขียนโค้ดให้ตรงกับการตั้งค่าใน Settings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        if (localStorage.getItem("app_theme") === "dark") {
+            document.documentElement.classList.add("dark-mode");
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ป้ายแสดงวันที่และเวลาอัปเดตล่าสุด */
+        .rsx2-updated-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #64748b;
+            background-color: rgba(100, 116, 139, 0.1);
+            border: 1px solid rgba(100, 116, 139, 0.18);
+        }
+
+        html.dark-mode .rsx2-updated-badge,
+        body.dark-mode .rsx2-updated-badge {
+            color: #94a3b8;
+            background-color: rgba(148, 163, 184, 0.12);
+            border-color: rgba(148, 163, 184, 0.2);
+        }
+
+        /* ==========================================
+           FILTER CONTROLS (PANE + 14 CATEGORIES)
+           ========================================== */
+        .rsx2-filters-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .rsx2-category-pills {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .rsx2-cat-filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(255, 255, 255, 0.75);
+            color: #475569;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .rsx2-cat-filter-btn:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .rsx2-cat-filter-btn.is-active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+        }
+
+        html.dark-mode .rsx2-cat-filter-btn,
+        body.dark-mode .rsx2-cat-filter-btn {
+            background: rgba(15, 23, 42, 0.72);
+            border-color: rgba(148, 163, 184, 0.18);
+            color: #94a3b8;
+        }
+
+        html.dark-mode .rsx2-cat-filter-btn:hover,
+        body.dark-mode .rsx2-cat-filter-btn:hover {
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        html.dark-mode .rsx2-cat-filter-btn.is-active,
+        body.dark-mode .rsx2-cat-filter-btn.is-active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .rsx2-cat-filter-count {
+            font-size: 10.5px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(100, 116, 139, 0.14);
+            color: inherit;
+        }
+
+        .rsx2-cat-filter-btn.is-active .rsx2-cat-filter-count {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* ==========================================
+           CATEGORY BADGE ON CARD
+           ========================================== */
+        .rsx2-type-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            background: rgba(99, 102, 241, 0.12);
+            color: #4f46e5;
+            border: 1px solid rgba(99, 102, 241, 0.22);
+        }
+
+        html.dark-mode .rsx2-type-badge,
+        body.dark-mode .rsx2-type-badge {
+            background: rgba(129, 140, 248, 0.16);
+            color: #a5b4fc;
+            border-color: rgba(129, 140, 248, 0.28);
+        }
+
+        /* ==========================================
+           PLAYSTYLE & PAIRS WITH METADATA BLOCKS
+           ========================================== */
+        .rsx2-meta-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .rsx2-playstyle-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            background: rgba(37, 99, 235, 0.06);
+            border-left: 3px solid #2563eb;
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: #334155;
+        }
+
+        html.dark-mode .rsx2-playstyle-box,
+        body.dark-mode .rsx2-playstyle-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left-color: #60a5fa;
+            color: #cbd5e1;
+        }
+
+        .rsx2-playstyle-icon {
+            flex-shrink: 0;
+            color: #2563eb;
+            margin-top: 2px;
+        }
+
+        html.dark-mode .rsx2-playstyle-icon,
+        body.dark-mode .rsx2-playstyle-icon {
+            color: #60a5fa;
+        }
+
+        .rsx2-pairs-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        html.dark-mode .rsx2-pairs-row,
+        body.dark-mode .rsx2-pairs-row {
+            color: #94a3b8;
+        }
+
+        .rsx2-pairs-label {
+            font-weight: 600;
+            margin-right: 2px;
+        }
+
+        .rsx2-pair-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-family: var(--code-font, 'JetBrains Mono', monospace);
+            font-size: 11.5px;
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.11);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.24);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .rsx2-pair-chip:hover {
+            background: #10b981;
+            border-color: #10b981;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        html.dark-mode .rsx2-pair-chip,
+        body.dark-mode .rsx2-pair-chip {
+            background: rgba(52, 211, 153, 0.14);
+            color: #6ee7b7;
+            border-color: rgba(52, 211, 153, 0.26);
+        }
+
+        html.dark-mode .rsx2-pair-chip:hover,
+        body.dark-mode .rsx2-pair-chip:hover {
+            background: #10b981;
+            border-color: #10b981;
+            color: #06281e;
+        }
+
+        /* ==========================================
+           SIMULATED CHART PREVIEW BOX (HERO ELEMENT)
+           ========================================== */
+        .rsx2-chart-preview {
+            border-radius: 10px;
+            background: #0b1120;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            overflow: hidden;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 14px rgba(2, 6, 23, 0.18);
+        }
+
+        .rsx2-chart-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(15, 23, 42, 0.92);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .rsx2-chart-title-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: #e2e8f0;
+        }
+
+        .rsx2-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+        }
+
+        .rsx2-chart-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rsx2-chart-mini-btn {
+            padding: 3px 9px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .rsx2-chart-mini-btn:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .rsx2-chart-canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 215px;
+            background: radial-gradient(circle at 50% 0%, rgba(30, 41, 59, 0.48), #090e1a 82%);
+        }
+
+        .rsx2-chart-preview.is-hidden .rsx2-chart-canvas-wrap,
+        .rsx2-chart-preview.is-hidden .rsx2-chart-legend {
+            display: none;
+        }
+
+        .rsx2-chart-canvas-wrap canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .rsx2-chart-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 7px 12px;
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .rsx2-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rsx2-legend-swatch {
+            width: 9px;
+            height: 9px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        /* ==========================================
+           SINGLE-LINE COLLAPSIBLE SCRIPT BOX
+           ========================================== */
+        .rsx2-script-box {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .rsx2-script-box pre,
+        .rsx2-script-box code {
+            font-family: var(--code-font, 'JetBrains Mono', monospace) !important;
+        }
+
+        .rsx2-script-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .rsx2-script-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(96, 165, 250, 0.28);
+            background-color: rgba(37, 99, 235, 0.16);
+            color: #93c5fd;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .rsx2-script-toggle-btn:hover {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .rsx2-script-toggle-btn svg {
+            transition: transform 0.22s ease;
+        }
+
+        .rsx2-script-box.is-collapsible:not(.is-collapsed) .rsx2-script-toggle-btn svg {
+            transform: rotate(180deg);
+        }
+
+        .rsx2-script-box.is-collapsible.is-collapsed pre {
+            display: none;
+        }
+
+        .rsx2-script-one-line {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 14px;
+            background-color: #0f172a;
+            cursor: pointer;
+            transition: background-color 0.18s ease;
+        }
+
+        .rsx2-script-one-line:hover {
+            background-color: #162033;
+        }
+
+        .rsx2-script-box.is-collapsible.is-collapsed .rsx2-script-one-line {
+            display: flex;
+        }
+
+        .rsx2-one-line-code {
+            font-family: var(--code-font, 'JetBrains Mono', monospace) !important;
+            font-size: 12.5px;
+            color: #e2e8f0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .rsx2-one-line-hint {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .rsx2-script-one-line:hover .rsx2-one-line-hint {
+            color: #93c5fd;
+        }
+
+        /* ==========================================
+           SYNTAX HIGHLIGHTING FOR RSX2 INDICATOR CODE
+           ========================================== */
+        .tok-comment {
+            color: #64748b;
+            font-style: italic;
+        }
+        .tok-string {
+            color: #86efac;
+        }
+        .tok-keyword {
+            color: #c084fc;
+            font-weight: 600;
+        }
+        .tok-func {
+            color: #38bdf8;
+        }
+        .tok-series {
+            color: #fdba74;
+        }
+        .tok-number {
+            color: #fde047;
+        }
+        .tok-op {
+            color: #94a3b8;
+        }
+        .tok-color-cyan   { color: #22d3ee; font-weight: 600; }
+        .tok-color-gold   { color: #facc15; font-weight: 600; }
+        .tok-color-purple { color: #d8b4fe; font-weight: 600; }
+        .tok-color-green  { color: #4ade80; font-weight: 600; }
+        .tok-color-red    { color: #f87171; font-weight: 600; }
+        .tok-color-blue   { color: #60a5fa; font-weight: 600; }
+        .tok-color-white  { color: #f8fafc; font-weight: 600; }
+        .tok-color-dim    { color: #94a3b8; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <!-- ==========================================
+         HEADER & NAVIGATION + CENTERED TOPBAR SEARCH
+         ========================================== -->
+    <header>
+        <div class="topbar">
+            <div class="topbar-left">
+                <a href="index.html" class="logo">
+                    <img src="web-data/picture/Logoicon1.png" alt="Logo">
+                    <span id="logoText" class="logo-text">NAJ Hub</span>
+                </a>
+            </div>
+
+            <div class="topbar-center">
+                <div class="topbar-search" id="topbarSearchBox">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        id="topbarSearchInput"
+                        placeholder="Search tools, categories, playstyles..."
+                        autocomplete="off"
+                        aria-label="Search site"
+                        aria-expanded="false"
+                        aria-controls="searchDropdown"
+                    >
+                    <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Clear search" aria-label="Clear search">&times;</button>
+                    <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Search suggestions"></div>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="menu">
+                    <div class="hamburger" id="hamburgerMenu" role="button" tabindex="0" aria-label="Toggle menu" aria-expanded="false">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <h2>Menu</h2>
+            <button onclick="navigateTo('index.html')" style="--menu-index: 0;">Home</button>
+            <button onclick="navigateTo('charts.html')" style="--menu-index: 1;">WoA Charts</button>
+            <button onclick="navigateTo('rsx2.html')" style="--menu-index: 2;">RSX2 Tools</button>
+            <button onclick="navigateTo('credits.html')" style="--menu-index: 3;">Credits</button>
+            <button onclick="navigateTo('settings.html')" class="settings-btn" title="Settings" aria-label="Settings" style="--menu-index: 4;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT (RSX2 TRADING TOOLS)
+         ========================================== -->
+    <main class="NAJ-container">
+        <div class="charts-wrapper">
+            <section class="charts-intro-banner reveal-section">
+                <div class="intro-text">
+                    <h1>RSX2 Trading Tools &amp; Scripts</h1>
+                    <p>
+                        ศูนย์รวบรวมสคริปต์และอินดิเคเตอร์ช่วยเทรดสำหรับ <strong>Roblox Stock Exchange 2</strong> แบ่งออกเป็นเครื่องมือที่แสดงผลบนกราฟหลัก (Price) และหน้าต่างรอง (Sub)
+                        พร้อมระบุประเภท แนวทางการเล่น และเครื่องมือที่แนะนำให้ใช้คู่กัน
+                    </p>
+                </div>
+                <div class="charts-count-badge" id="rsx2CountBadge">Loading...</div>
+            </section>
+
+            <!-- แถบเลือกหมวดหมู่ (Pane + 14 Tool Types) -->
+            <div class="rsx2-filters-wrapper reveal-section">
+                <div class="rsx2-filter-bar" role="tablist" aria-label="Filter RSX2 Pane">
+                    <button type="button" class="rsx2-tab-btn is-active" data-pane-filter="all" role="tab" aria-selected="true">All Panes</button>
+                    <button type="button" class="rsx2-tab-btn" data-pane-filter="price" role="tab" aria-selected="false">Main Chart Overlays (กราฟหลัก)</button>
+                    <button type="button" class="rsx2-tab-btn" data-pane-filter="sub" role="tab" aria-selected="false">Sub-Chart &amp; Helpers (กราฟรอง)</button>
+                </div>
+
+                <div class="rsx2-category-pills" id="categoryFilterBar" aria-label="Filter by Tool Category"></div>
+            </div>
+
+            <!-- หมวดที่ 1: ตัวที่โชว์บนกราฟหลัก (pane: price) -->
+            <section class="rsx2-category-section" id="mainChartSection">
+                <div class="rsx2-section-header">
+                    <h2>Main Chart Overlays</h2>
+                    <span class="rsx2-section-tag">แสดงผลบนกราฟหลัก (price)</span>
+                </div>
+                <div class="rsx2-tools-grid" id="mainToolsList"></div>
+            </section>
+
+            <!-- หมวดที่ 2: ตัวที่โชว์รองหรือตัวช่วย (pane: sub) -->
+            <section class="rsx2-category-section" id="subChartSection">
+                <div class="rsx2-section-header">
+                    <h2>Sub-Chart &amp; Helper Indicators</h2>
+                    <span class="rsx2-section-tag">แสดงผลหน้าต่างรอง (sub)</span>
+                </div>
+                <div class="rsx2-tools-grid" id="subToolsList"></div>
+            </section>
+
+            <!-- Empty State เมื่อค้นหาไม่พบ -->
+            <div class="charts-empty-state" id="rsx2EmptyState">
+                <p id="rsx2EmptyMessage">No RSX2 tools found matching your filter or search.</p>
+                <button type="button" id="resetFiltersBtn" class="primary-btn">Reset All Filters</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast แจ้งเตือนการคัดลอกสคริปต์ -->
+    <div id="rsx2Toast" class="settings-toast">Copied to clipboard</div>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    <img src="web-data/picture/Logoicon1.png" alt="Logo">
+                    <span>NAJ</span>
+                </a>
+                <p class="footer-desc">Multi-game utility &amp; reference hub for WoA and RSX2.</p>
+            </div>
+
+            <div class="footer-links-group">
+                <div class="footer-col">
+                    <h4>Games &amp; Pages</h4>
+                    <ul>
+                        <li><a href="index.html">Home Hub</a></li>
+                        <li><a href="charts.html">WoA Charts</a></li>
+                        <li><a href="rsx2.html">RSX2 Tools</a></li>
+                        <li><a href="credits.html">Credits</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="https://github.com/NAJ-NuerAnnJim" target="_blank">GitHub</a></li>
+                        <li><a href="mailto:thiraphat.yt.ac@gmail.com">Email Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Credits</h4>
+                    <p>Designed &amp; Developed by <strong>NAJ Team</strong></p>
+                    <p class="copyright">&copy; 2026 NAJ. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="context-menu.js"></script>
+    <script src="search.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const isDark = (localStorage.getItem("app_theme") || "light") === "dark";
+            const isAnim = localStorage.getItem("setting_enableAnimation") !== "false";
+            document.documentElement.classList.toggle("dark-mode", isDark);
+            document.body.classList.toggle("dark-mode", isDark);
+            document.body.classList.toggle("no-animations", !isAnim);
+
+            document.querySelectorAll(".reveal-section").forEach((el, idx) => {
+                setTimeout(() => el.classList.add("is-revealed"), 80 + idx * 60);
+            });
+
+            const mainToolsList = document.getElementById("mainToolsList");
+            const subToolsList = document.getElementById("subToolsList");
+            const mainChartSection = document.getElementById("mainChartSection");
+            const subChartSection = document.getElementById("subChartSection");
+            const categoryFilterBar = document.getElementById("categoryFilterBar");
+            const countBadge = document.getElementById("rsx2CountBadge");
+            const emptyState = document.getElementById("rsx2EmptyState");
+            const emptyMessage = document.getElementById("rsx2EmptyMessage");
+            const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+            const toastEl = document.getElementById("rsx2Toast");
+
+            // รายชื่อประเภทเครื่องมือทั้ง 14 หมวดหมู่
+            const TOOL_CATEGORIES = [
+                { id: "all-in-one", label: "All-in-One" },
+                { id: "trend", label: "Trend" },
+                { id: "reversal", label: "Reversal" },
+                { id: "momentum", label: "Momentum" },
+                { id: "breakout", label: "Breakout" },
+                { id: "volatility", label: "Volatility" },
+                { id: "volume", label: "Volume" },
+                { id: "regime", label: "Regime" },
+                { id: "macro", label: "Macro" },
+                { id: "risk", label: "Risk" },
+                { id: "scalp", label: "Scalp" },
+                { id: "correlation", label: "Correlation" },
+                { id: "session", label: "Session" },
+                { id: "experimental", label: "Experimental" }
+            ];
+
+            const CATEGORY_LABEL_MAP = Object.fromEntries(
+                TOOL_CATEGORIES.map((c) => [c.id, c.label])
+            );
+
+            let toastTimer = null;
+            function showCopyToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+            }
+
+            async function copyScriptText(text, shortName) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showCopyToast(`Copied "${shortName}" script!`);
+                } catch {
+                    const ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    showCopyToast(`Copied "${shortName}" script!`);
+                }
+            }
+
+            // ==========================================
+            // SYNTAX HIGHLIGHTER FOR RSX2 INDICATOR CODE
+            // ==========================================
+            const RSX2_KEYWORDS = new Set([
+                "name", "pane", "price", "sub",
+                "plot", "title", "color", "width", "style", "line", "histogram", "fill",
+                "label", "text", "at", "cloud", "hline"
+            ]);
+
+            const RSX2_FUNCTIONS = new Set([
+                "sma", "ema", "wma", "rma", "hma", "dema", "tema", "median", "vwap",
+                "highest", "lowest", "donchianmid", "stdev", "variance", "meandev", "atr", "tr", "stoch", "willr", "percentrank",
+                "change", "roc", "shift", "rsi", "slope", "linreg", "norm", "sum", "cumulative",
+                "supertrend", "supertrenddir", "adx", "plusdi", "minusdi", "crossover", "crossunder", "rising", "falling", "barssince", "correl",
+                "abs", "sqrt", "sign", "log", "exp", "pow", "floor", "ceil", "round", "min", "max", "clamp", "iff"
+            ]);
+
+            const RSX2_SERIES = new Set([
+                "close", "open", "high", "low", "hl2", "hlc3", "ohlc4", "volume", "range", "body",
+                "fedrate", "inflation", "fedbias", "fomcdays"
+            ]);
+
+            const RSX2_COLOURS = new Set([
+                "cyan", "gold", "purple", "green", "red", "blue", "white", "dim"
+            ]);
+
+            function escapeHtml(str) {
+                return str
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+            }
+
+            function highlightRSX2Script(code) {
+                if (!code) return "";
+                const tokenRegex = /(--[^\r\n]*)|("(?:\\.|[^"\\])*")|(\b\d+(?:\.\d+)?\b)|(\b[a-zA-Z_][a-zA-Z0-9_]*\b)|(==|!=|>=|<=|[=><+\-*/])/g;
+                let result = "";
+                let lastIndex = 0;
+                let match;
+
+                while ((match = tokenRegex.exec(code)) !== null) {
+                    if (match.index > lastIndex) {
+                        result += escapeHtml(code.slice(lastIndex, match.index));
+                    }
+
+                    const [full, comment, str, num, word, op] = match;
+                    if (comment) {
+                        result += `<span class="tok-comment">${escapeHtml(comment)}</span>`;
+                    } else if (str) {
+                        result += `<span class="tok-string">${escapeHtml(str)}</span>`;
+                    } else if (num) {
+                        result += `<span class="tok-number">${escapeHtml(num)}</span>`;
+                    } else if (word) {
+                        const lower = word.toLowerCase();
+                        const nextChar = code[tokenRegex.lastIndex] || "";
+                        if (RSX2_FUNCTIONS.has(lower) || nextChar === "(") {
+                            result += `<span class="tok-func">${escapeHtml(word)}</span>`;
+                        } else if (RSX2_KEYWORDS.has(lower)) {
+                            result += `<span class="tok-keyword">${escapeHtml(word)}</span>`;
+                        } else if (RSX2_COLOURS.has(lower)) {
+                            result += `<span class="tok-color-${lower}">${escapeHtml(word)}</span>`;
+                        } else if (RSX2_SERIES.has(lower)) {
+                            result += `<span class="tok-series">${escapeHtml(word)}</span>`;
+                        } else {
+                            result += escapeHtml(word);
+                        }
+                    } else if (op) {
+                        result += `<span class="tok-op">${escapeHtml(op)}</span>`;
+                    }
+
+                    lastIndex = tokenRegex.lastIndex;
+                }
+
+                if (lastIndex < code.length) {
+                    result += escapeHtml(code.slice(lastIndex));
+                }
+
+                return result;
+            }
+
+            // ==========================================
+            // RSX2 INDICATOR SIMULATOR & CANVAS RENDERER
+            // ==========================================
+            const PALETTE_HEX = {
+                cyan: "#22d3ee",
+                gold: "#facc15",
+                purple: "#c084fc",
+                green: "#4ade80",
+                red: "#f87171",
+                blue: "#60a5fa",
+                white: "#f8fafc",
+                dim: "#64748b"
+            };
+
+            const SAMPLE_SCENARIOS = [
+                { id: "pump", label: "Pump & Trend" },
+                { id: "reversal", label: "Reversal" },
+                { id: "sideways", label: "Sideways" }
+            ];
+
+            function buildSampleBars(scenario = "pump", count = 68) {
+                const bars = [];
+                let price = 100;
+                for (let i = 0; i < count; i++) {
+                    let drift = 0;
+                    let volBase = 1200;
+                    const wave = Math.sin(i * 0.45) * 1.1 + Math.cos(i * 0.23) * 0.7;
+
+                    if (scenario === "pump") {
+                        if (i < 22) drift = -0.15 + wave * 0.4;
+                        else if (i < 42) {
+                            drift = 0.85 + wave * 0.55;
+                            if (i >= 24 && i <= 32) volBase = 3400;
+                        } else if (i < 54) {
+                            drift = -0.95 + wave * 0.5;
+                            if (i >= 44 && i <= 50) volBase = 3100;
+                        } else {
+                            drift = 0.55 + wave * 0.45;
+                        }
+                    } else if (scenario === "reversal") {
+                        if (i < 34) {
+                            drift = -0.65 + wave * 0.45;
+                            if (i >= 18 && i <= 24) volBase = 2900;
+                        } else {
+                            drift = 0.9 + wave * 0.5;
+                            if (i >= 36 && i <= 44) volBase = 3500;
+                        }
+                    } else {
+                        drift = Math.sin(i * 0.35) * 1.35 + Math.cos(i * 0.7) * 0.6;
+                        if (i % 17 === 0) volBase = 2600;
+                    }
+
+                    const open = price;
+                    const close = Math.max(12, open + drift);
+                    const wickUp = Math.abs(Math.sin(i * 1.3)) * 1.4 + 0.35;
+                    const wickDown = Math.abs(Math.cos(i * 1.1)) * 1.4 + 0.35;
+                    const high = Math.max(open, close) + wickUp;
+                    const low = Math.max(10, Math.min(open, close) - wickDown);
+                    const volume = volBase * (0.85 + Math.abs(Math.sin(i * 0.9)) * 0.55);
+
+                    bars.push({ open, high, low, close, volume });
+                    price = close;
+                }
+                return bars;
+            }
+
+            function evaluateRSX2Script(script, bars, defaultPane = "price") {
+                const N = bars.length;
+                const sClose = bars.map(b => b.close);
+                const sOpen = bars.map(b => b.open);
+                const sHigh = bars.map(b => b.high);
+                const sLow = bars.map(b => b.low);
+                const sVol = bars.map(b => b.volume);
+
+                const env = {
+                    close: sClose,
+                    open: sOpen,
+                    high: sHigh,
+                    low: sLow,
+                    hl2: bars.map(b => (b.high + b.low) / 2),
+                    hlc3: bars.map(b => (b.high + b.low + b.close) / 3),
+                    ohlc4: bars.map(b => (b.open + b.high + b.low + b.close) / 4),
+                    volume: sVol,
+                    range: bars.map(b => b.high - b.low),
+                    body: bars.map(b => Math.abs(b.close - b.open)),
+                    fedrate: Array(N).fill(4.25),
+                    inflation: Array(N).fill(2.4),
+                    fedbias: Array(N).fill(-1),
+                    fomcdays: bars.map((_, i) => Math.max(0, 30 - (i % 31)))
+                };
+
+                const toArr = (v) => Array.isArray(v) ? v : Array(N).fill(Number(v) || 0);
+                const toNum = (v) => Array.isArray(v) ? (v[v.length - 1] || 0) : (Number(v) || 0);
+
+                const fnLib = {
+                    sma: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len)));
+                        return a.map((_, i) => {
+                            const start = Math.max(0, i - L + 1);
+                            let sum = 0;
+                            for (let j = start; j <= i; j++) sum += a[j];
+                            return sum / (i - start + 1);
+                        });
+                    },
+                    ema: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len)));
+                        const k = 2 / (L + 1);
+                        const out = [a[0]];
+                        for (let i = 1; i < N; i++) out.push(a[i] * k + out[i - 1] * (1 - k));
+                        return out;
+                    },
+                    rma: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len)));
+                        const k = 1 / L;
+                        const out = [a[0]];
+                        for (let i = 1; i < N; i++) out.push(a[i] * k + out[i - 1] * (1 - k));
+                        return out;
+                    },
+                    wma: (s, len) => fnLib.ema(s, len),
+                    hma: (s, len) => fnLib.ema(s, Math.max(1, Math.round(toNum(len) * 0.6))),
+                    dema: (s, len) => {
+                        const e1 = fnLib.ema(s, len);
+                        const e2 = fnLib.ema(e1, len);
+                        return e1.map((v, i) => 2 * v - e2[i]);
+                    },
+                    tema: (s, len) => fnLib.dema(s, len),
+                    median: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len)));
+                        return a.map((_, i) => {
+                            const slice = a.slice(Math.max(0, i - L + 1), i + 1).sort((x, y) => x - y);
+                            return slice[Math.floor(slice.length / 2)];
+                        });
+                    },
+                    vwap: (len) => {
+                        const L = Math.max(1, Math.round(toNum(len || 20)));
+                        return sClose.map((_, i) => {
+                            let pv = 0, v = 0;
+                            for (let j = Math.max(0, i - L + 1); j <= i; j++) {
+                                pv += env.hlc3[j] * sVol[j];
+                                v += sVol[j];
+                            }
+                            return v ? pv / v : sClose[i];
+                        });
+                    },
+                    highest: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len)));
+                        return a.map((_, i) => Math.max(...a.slice(Math.max(0, i - L + 1), i + 1)));
+                    },
+                    lowest: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len)));
+                        return a.map((_, i) => Math.min(...a.slice(Math.max(0, i - L + 1), i + 1)));
+                    },
+                    donchianmid: (len) => {
+                        const hh = fnLib.highest(sHigh, len);
+                        const ll = fnLib.lowest(sLow, len);
+                        return hh.map((v, i) => (v + ll[i]) / 2);
+                    },
+                    stdev: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len)));
+                        const avg = fnLib.sma(a, L);
+                        return a.map((_, i) => {
+                            const start = Math.max(0, i - L + 1);
+                            let sumSq = 0;
+                            for (let j = start; j <= i; j++) sumSq += Math.pow(a[j] - avg[i], 2);
+                            return Math.sqrt(sumSq / (i - start + 1));
+                        });
+                    },
+                    tr: () => bars.map((b, i) => {
+                        if (i === 0) return b.high - b.low;
+                        const pc = bars[i - 1].close;
+                        return Math.max(b.high - b.low, Math.abs(b.high - pc), Math.abs(b.low - pc));
+                    }),
+                    atr: (len) => fnLib.rma(fnLib.tr(), len),
+                    rsi: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len || 14)));
+                        const gains = [0], losses = [0];
+                        for (let i = 1; i < N; i++) {
+                            const d = a[i] - a[i - 1];
+                            gains.push(d > 0 ? d : 0);
+                            losses.push(d < 0 ? -d : 0);
+                        }
+                        const ag = fnLib.rma(gains, L);
+                        const al = fnLib.rma(losses, L);
+                        return ag.map((g, i) => al[i] === 0 ? 100 : 100 - 100 / (1 + g / al[i]));
+                    },
+                    stoch: (len) => {
+                        const hh = fnLib.highest(sHigh, len);
+                        const ll = fnLib.lowest(sLow, len);
+                        return sClose.map((c, i) => hh[i] === ll[i] ? 50 : ((c - ll[i]) / (hh[i] - ll[i])) * 100);
+                    },
+                    willr: (len) => fnLib.stoch(len).map(v => v - 100),
+                    adx: (len) => {
+                        const p = fnLib.plusdi(len);
+                        const m = fnLib.minusdi(len);
+                        const dx = p.map((pv, i) => (pv + m[i]) === 0 ? 0 : (Math.abs(pv - m[i]) / (pv + m[i])) * 100);
+                        return fnLib.rma(dx, len);
+                    },
+                    plusdi: (len) => {
+                        const dmPlus = [0];
+                        for (let i = 1; i < N; i++) {
+                            const up = sHigh[i] - sHigh[i - 1];
+                            const dn = sLow[i - 1] - sLow[i];
+                            dmPlus.push(up > dn && up > 0 ? up : 0);
+                        }
+                        const atrArr = fnLib.atr(len);
+                        const smDm = fnLib.rma(dmPlus, len);
+                        return smDm.map((v, i) => atrArr[i] ? (v / atrArr[i]) * 100 : 0);
+                    },
+                    minusdi: (len) => {
+                        const dmMinus = [0];
+                        for (let i = 1; i < N; i++) {
+                            const up = sHigh[i] - sHigh[i - 1];
+                            const dn = sLow[i - 1] - sLow[i];
+                            dmMinus.push(dn > up && dn > 0 ? dn : 0);
+                        }
+                        const atrArr = fnLib.atr(len);
+                        const smDm = fnLib.rma(dmMinus, len);
+                        return smDm.map((v, i) => atrArr[i] ? (v / atrArr[i]) * 100 : 0);
+                    },
+                    supertrend: (factor, len) => {
+                        const mult = toNum(factor || 3);
+                        const atrArr = fnLib.atr(len || 10);
+                        const st = [];
+                        let dir = 1;
+                        for (let i = 0; i < N; i++) {
+                            const mid = (sHigh[i] + sLow[i]) / 2;
+                            const upper = mid + mult * atrArr[i];
+                            const lower = mid - mult * atrArr[i];
+                            if (i === 0) { st.push(lower); continue; }
+                            if (sClose[i] > st[i - 1]) dir = 1;
+                            else if (sClose[i] < st[i - 1]) dir = -1;
+                            st.push(dir === 1 ? Math.max(lower, st[i - 1]) : Math.min(upper, st[i - 1]));
+                        }
+                        return st;
+                    },
+                    supertrenddir: (factor, len) => {
+                        const st = fnLib.supertrend(factor, len);
+                        return sClose.map((c, i) => c >= st[i] ? 1 : -1);
+                    },
+                    crossover: (a, b) => {
+                        const A = toArr(a), B = toArr(b);
+                        return A.map((v, i) => (i > 0 && A[i - 1] <= B[i - 1] && v > B[i]) ? 1 : 0);
+                    },
+                    crossunder: (a, b) => {
+                        const A = toArr(a), B = toArr(b);
+                        return A.map((v, i) => (i > 0 && A[i - 1] >= B[i - 1] && v < B[i]) ? 1 : 0);
+                    },
+                    rising: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len)));
+                        return a.map((_, i) => {
+                            if (i < L) return 0;
+                            for (let j = i - L + 1; j <= i; j++) if (a[j] <= a[j - 1]) return 0;
+                            return 1;
+                        });
+                    },
+                    falling: (s, len) => {
+                        const a = toArr(s), L = Math.max(1, Math.round(toNum(len)));
+                        return a.map((_, i) => {
+                            if (i < L) return 0;
+                            for (let j = i - L + 1; j <= i; j++) if (a[j] >= a[j - 1]) return 0;
+                            return 1;
+                        });
+                    },
+                    change: (s, b) => {
+                        const a = toArr(s), k = Math.max(1, Math.round(toNum(b || 1)));
+                        return a.map((v, i) => i >= k ? v - a[i - k] : 0);
+                    },
+                    roc: (s, b) => {
+                        const a = toArr(s), k = Math.max(1, Math.round(toNum(b || 1)));
+                        return a.map((v, i) => (i >= k && a[i - k] !== 0) ? ((v - a[i - k]) / a[i - k]) * 100 : 0);
+                    },
+                    shift: (s, b) => {
+                        const a = toArr(s), k = Math.max(0, Math.round(toNum(b || 1)));
+                        return a.map((_, i) => a[Math.max(0, i - k)]);
+                    },
+                    abs: (x) => toArr(x).map(Math.abs),
+                    sqrt: (x) => toArr(x).map(v => Math.sqrt(Math.max(0, v))),
+                    sign: (x) => toArr(x).map(Math.sign),
+                    log: (x) => toArr(x).map(v => Math.log(Math.max(1e-6, v))),
+                    exp: (x) => toArr(x).map(Math.exp),
+                    pow: (a, b) => { const A = toArr(a), B = toArr(b); return A.map((v, i) => Math.pow(v, B[i])); },
+                    floor: (x) => toArr(x).map(Math.floor),
+                    ceil: (x) => toArr(x).map(Math.ceil),
+                    round: (x) => toArr(x).map(Math.round),
+                    min: (a, b) => { const A = toArr(a), B = toArr(b); return A.map((v, i) => Math.min(v, B[i])); },
+                    max: (a, b) => { const A = toArr(a), B = toArr(b); return A.map((v, i) => Math.max(v, B[i])); },
+                    clamp: (x, lo, hi) => { const X = toArr(x), L = toArr(lo), H = toArr(hi); return X.map((v, i) => Math.min(H[i], Math.max(L[i], v))); },
+                    iff: (cond, tVal, fVal) => {
+                        const C = toArr(cond), T = toArr(tVal), F = toArr(fVal);
+                        return C.map((c, i) => c ? T[i] : F[i]);
+                    }
+                };
+
+                function evalExpr(exprStr) {
+                    const clean = exprStr.trim();
+                    if (!clean) return Array(N).fill(0);
+                    if (PALETTE_HEX[clean.toLowerCase()]) {
+                        return Array(N).fill(clean.toLowerCase());
+                    }
+
+                    const colorKeys = Object.keys(PALETTE_HEX);
+                    let transformed = clean.replace(/\b(cyan|gold|purple|green|red|blue|white|dim)\b/gi, (m) => {
+                        return String(1000 + colorKeys.indexOf(m.toLowerCase()));
+                    });
+
+                    try {
+                        const barResult = [];
+                        let exprWithFuncs = transformed;
+                        let guard = 0;
+                        const funcCallRegex = /\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\(([^()]*)\)/;
+                        const tempVars = {};
+                        let tempId = 0;
+
+                        while (funcCallRegex.test(exprWithFuncs) && guard++ < 40) {
+                            exprWithFuncs = exprWithFuncs.replace(funcCallRegex, (_, fnName, rawArgs) => {
+                                const lowerFn = fnName.toLowerCase();
+                                const args = rawArgs.trim()
+                                    ? rawArgs.split(",").map(arg => evalExpr(arg.trim()))
+                                    : [];
+                                const key = `__tmp_${tempId++}`;
+                                if (fnLib[lowerFn]) {
+                                    tempVars[key] = toArr(fnLib[lowerFn](...args));
+                                } else {
+                                    tempVars[key] = Array(N).fill(0);
+                                }
+                                return key;
+                            });
+                        }
+
+                        const allVars = { ...env, ...tempVars };
+                        const varKeys = Object.keys(allVars);
+                        const evaluator = new Function(...varKeys, `return (${exprWithFuncs});`);
+
+                        for (let i = 0; i < N; i++) {
+                            const vals = varKeys.map(k => allVars[k][i]);
+                            let res = evaluator(...vals);
+                            if (typeof res === "boolean") res = res ? 1 : 0;
+                            if (typeof res === "number" && res >= 1000 && res < 1000 + colorKeys.length) {
+                                barResult.push(colorKeys[Math.round(res - 1000)]);
+                            } else {
+                                barResult.push(Number.isFinite(res) ? res : 0);
+                            }
+                        }
+                        return barResult;
+                    } catch {
+                        return Array(N).fill(0);
+                    }
+                }
+
+                let pane = defaultPane;
+                const plots = [];
+                const hlines = [];
+                const clouds = [];
+                const labels = [];
+
+                const lines = (script || "").split(/\r?\n/);
+                for (const rawLine of lines) {
+                    const line = rawLine.replace(/--.*$/, "").trim();
+                    if (!line) continue;
+
+                    if (/^pane\s+(price|sub)\b/i.test(line)) {
+                        pane = line.split(/\s+/)[1].toLowerCase();
+                        continue;
+                    }
+
+                    if (/^hline\b/i.test(line)) {
+                        const mVal = line.match(/^hline\s+(-?\d+(?:\.\d+)?)/i);
+                        const mCol = line.match(/\bcolor\s+(cyan|gold|purple|green|red|blue|white|dim)\b/i);
+                        if (mVal) {
+                            hlines.push({
+                                value: Number(mVal[1]),
+                                color: mCol ? mCol[1].toLowerCase() : "dim"
+                            });
+                        }
+                        continue;
+                    }
+
+                    if (/^cloud\b/i.test(line)) {
+                        const parts = line.split(/\s+/);
+                        const mCol = line.match(/\bcolor\s+(cyan|gold|purple|green|red|blue|white|dim)\b/i);
+                        if (parts.length >= 3 && env[parts[1]] && env[parts[2]]) {
+                            clouds.push({
+                                a: env[parts[1]],
+                                b: env[parts[2]],
+                                color: mCol ? mCol[1].toLowerCase() : null
+                            });
+                        }
+                        continue;
+                    }
+
+                    if (/^plot\b/i.test(line)) {
+                        let rest = line.replace(/^plot\s+/i, "");
+                        let title = "Plot";
+                        let colorExpr = "cyan";
+                        let width = 2;
+                        let style = "line";
+
+                        const mTitle = rest.match(/\btitle\s+"([^"]*)"/i);
+                        if (mTitle) title = mTitle[1];
+
+                        const mWidth = rest.match(/\bwidth\s+([1-4])\b/i);
+                        if (mWidth) width = Number(mWidth[1]);
+
+                        const mStyle = rest.match(/\bstyle\s+(line|histogram|fill)\b/i);
+                        if (mStyle) style = mStyle[1].toLowerCase();
+
+                        const mColor = rest.match(/\bcolor\s+(.+?)(?=\s+(?:title|width|style)\b|$)/i);
+                        if (mColor) colorExpr = mColor[1].trim();
+
+                        const mainExpr = rest.split(/\s+(?:title|color|width|style)\b/i)[0].trim();
+                        const values = evalExpr(mainExpr);
+                        const colors = evalExpr(colorExpr).map(c => PALETTE_HEX[c] ? c : "cyan");
+
+                        plots.push({ title, values, colors, width, style });
+                        continue;
+                    }
+
+                    if (/^label\b/i.test(line)) {
+                        let rest = line.replace(/^label\s+/i, "");
+                        let text = "SIG";
+                        let color = "green";
+                        let at = "low";
+
+                        const mText = rest.match(/\btext\s+"([^"]*)"/i);
+                        if (mText) text = mText[1];
+
+                        const mColor = rest.match(/\bcolor\s+(cyan|gold|purple|green|red|blue|white|dim)\b/i);
+                        if (mColor) color = mColor[1].toLowerCase();
+
+                        const mAt = rest.match(/\bat\s+(high|low|open|close)\b/i);
+                        if (mAt) at = mAt[1].toLowerCase();
+
+                        const condExpr = rest.split(/\s+(?:text|color|at)\b/i)[0].trim();
+                        const triggers = evalExpr(condExpr);
+                        labels.push({ text, color, at, triggers });
+                        continue;
+                    }
+
+                    const assignMatch = line.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)$/);
+                    if (assignMatch) {
+                        const [, varName, expr] = assignMatch;
+                        if (!env[varName]) {
+                            env[varName] = evalExpr(expr);
+                        }
+                    }
+                }
+
+                return { pane, bars, plots, hlines, clouds, labels };
+            }
+
+            function renderRSX2PreviewCanvas(canvas, simData) {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const width = Math.max(260, Math.floor(rect.width || 420));
+                const height = Math.max(180, Math.floor(rect.height || 215));
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                const ctx = canvas.getContext("2d");
+                ctx.scale(dpr, dpr);
+                ctx.clearRect(0, 0, width, height);
+
+                const { pane, bars, plots, hlines, clouds, labels } = simData;
+                const N = bars.length;
+                const padLeft = 10;
+                const padRight = 38;
+                const plotW = width - padLeft - padRight;
+                const stepX = plotW / N;
+
+                const isSub = pane === "sub";
+                const mainTop = 10;
+                const mainBottom = isSub ? Math.floor(height * 0.45) : height - 12;
+                const subTop = mainBottom + 10;
+                const subBottom = height - 10;
+
+                ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+                ctx.lineWidth = 1;
+                [0.25, 0.5, 0.75].forEach(ratio => {
+                    const y = Math.round(mainTop + (mainBottom - mainTop) * ratio) + 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(padLeft, y);
+                    ctx.lineTo(width - padRight, y);
+                    ctx.stroke();
+                });
+
+                let pMin = Infinity, pMax = -Infinity;
+                bars.forEach(b => {
+                    pMin = Math.min(pMin, b.low);
+                    pMax = Math.max(pMax, b.high);
+                });
+                if (!isSub) {
+                    plots.forEach(pl => pl.values.forEach(v => {
+                        if (Number.isFinite(v) && v > 0) {
+                            pMin = Math.min(pMin, v);
+                            pMax = Math.max(pMax, v);
+                        }
+                    }));
+                }
+                const pPad = (pMax - pMin) * 0.12 || 1;
+                pMin -= pPad;
+                pMax += pPad;
+                const priceToY = (val) => mainBottom - ((val - pMin) / (pMax - pMin)) * (mainBottom - mainTop);
+
+                if (!isSub) {
+                    clouds.forEach(cl => {
+                        for (let i = 0; i < N - 1; i++) {
+                            const x1 = padLeft + (i + 0.5) * stepX;
+                            const x2 = padLeft + (i + 1.5) * stepX;
+                            const leadGreen = cl.a[i] >= cl.b[i];
+                            const fillHex = cl.color
+                                ? PALETTE_HEX[cl.color]
+                                : (leadGreen ? PALETTE_HEX.green : PALETTE_HEX.red);
+                            ctx.fillStyle = fillHex + "28";
+                            ctx.beginPath();
+                            ctx.moveTo(x1, priceToY(cl.a[i]));
+                            ctx.lineTo(x2, priceToY(cl.a[i + 1]));
+                            ctx.lineTo(x2, priceToY(cl.b[i + 1]));
+                            ctx.lineTo(x1, priceToY(cl.b[i]));
+                            ctx.closePath();
+                            ctx.fill();
+                        }
+                    });
+                }
+
+                const candleW = Math.max(2, stepX * 0.58);
+                bars.forEach((b, i) => {
+                    const cx = padLeft + (i + 0.5) * stepX;
+                    const isUp = b.close >= b.open;
+                    const col = isUp ? "#22c55e" : "#ef4444";
+
+                    ctx.strokeStyle = col;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(cx, priceToY(b.high));
+                    ctx.lineTo(cx, priceToY(b.low));
+                    ctx.stroke();
+
+                    const yOpen = priceToY(b.open);
+                    const yClose = priceToY(b.close);
+                    const bodyH = Math.max(1.5, Math.abs(yClose - yOpen));
+                    ctx.fillStyle = col;
+                    ctx.fillRect(cx - candleW / 2, Math.min(yOpen, yClose), candleW, bodyH);
+                });
+
+                ctx.fillStyle = "#64748b";
+                ctx.font = "9.5px monospace";
+                ctx.fillText(`$${pMax.toFixed(0)}`, width - padRight + 4, mainTop + 8);
+                ctx.fillText(`$${pMin.toFixed(0)}`, width - padRight + 4, mainBottom - 2);
+
+                if (isSub) {
+                    ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+                    ctx.setLineDash([3, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(padLeft, mainBottom + 5);
+                    ctx.lineTo(width - padRight, mainBottom + 5);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+
+                const targetTop = isSub ? subTop : mainTop;
+                const targetBottom = isSub ? subBottom : mainBottom;
+                let valToY = priceToY;
+
+                if (isSub) {
+                    let sMin = Infinity, sMax = -Infinity;
+                    plots.forEach(pl => pl.values.forEach(v => {
+                        if (Number.isFinite(v)) {
+                            sMin = Math.min(sMin, v);
+                            sMax = Math.max(sMax, v);
+                        }
+                    }));
+                    hlines.forEach(hl => {
+                        sMin = Math.min(sMin, hl.value);
+                        sMax = Math.max(sMax, hl.value);
+                    });
+                    if (!Number.isFinite(sMin) || sMin === sMax) { sMin = 0; sMax = 100; }
+                    const sPad = (sMax - sMin) * 0.14 || 1;
+                    sMin -= sPad;
+                    sMax += sPad;
+                    valToY = (v) => targetBottom - ((v - sMin) / (sMax - sMin)) * (targetBottom - targetTop);
+
+                    ctx.fillStyle = "#64748b";
+                    ctx.fillText(sMax.toFixed(0), width - padRight + 4, subTop + 8);
+                    ctx.fillText(sMin.toFixed(0), width - padRight + 4, subBottom - 1);
+                }
+
+                hlines.forEach(hl => {
+                    const y = valToY(hl.value);
+                    if (y < targetTop - 4 || y > targetBottom + 4) return;
+                    ctx.strokeStyle = PALETTE_HEX[hl.color] || PALETTE_HEX.dim;
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([4, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(padLeft, y);
+                    ctx.lineTo(width - padRight, y);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                });
+
+                plots.forEach(pl => {
+                    if (pl.style === "histogram") {
+                        const zeroY = Math.min(targetBottom, Math.max(targetTop, valToY(0)));
+                        const barW = Math.max(2, stepX * 0.56);
+                        pl.values.forEach((v, i) => {
+                            const cx = padLeft + (i + 0.5) * stepX;
+                            const y = valToY(v);
+                            ctx.fillStyle = (PALETTE_HEX[pl.colors[i]] || PALETTE_HEX.cyan) + "cc";
+                            ctx.fillRect(cx - barW / 2, Math.min(y, zeroY), barW, Math.max(1.5, Math.abs(y - zeroY)));
+                        });
+                    } else {
+                        if (pl.style === "fill" && !isSub) {
+                            for (let i = 0; i < N - 1; i++) {
+                                const x1 = padLeft + (i + 0.5) * stepX;
+                                const x2 = padLeft + (i + 1.5) * stepX;
+                                const below = pl.values[i] <= bars[i].close;
+                                ctx.fillStyle = (below ? PALETTE_HEX.green : PALETTE_HEX.red) + "24";
+                                ctx.beginPath();
+                                ctx.moveTo(x1, priceToY(pl.values[i]));
+                                ctx.lineTo(x2, priceToY(pl.values[i + 1]));
+                                ctx.lineTo(x2, priceToY(bars[i + 1].close));
+                                ctx.lineTo(x1, priceToY(bars[i].close));
+                                ctx.closePath();
+                                ctx.fill();
+                            }
+                        }
+
+                        ctx.lineWidth = Math.min(3, pl.width || 2);
+                        ctx.lineCap = "round";
+                        for (let i = 1; i < N; i++) {
+                            const x1 = padLeft + (i - 0.5) * stepX;
+                            const x2 = padLeft + (i + 0.5) * stepX;
+                            ctx.strokeStyle = PALETTE_HEX[pl.colors[i]] || PALETTE_HEX.cyan;
+                            ctx.beginPath();
+                            ctx.moveTo(x1, valToY(pl.values[i - 1]));
+                            ctx.lineTo(x2, valToY(pl.values[i]));
+                            ctx.stroke();
+                        }
+                    }
+                });
+
+                labels.forEach(lb => {
+                    let drawnCount = 0;
+                    for (let i = 0; i < N; i++) {
+                        if (!lb.triggers[i] || drawnCount >= 6) continue;
+                        drawnCount++;
+                        const cx = padLeft + (i + 0.5) * stepX;
+                        const bar = bars[i];
+                        const anchorPrice = bar[lb.at] !== undefined ? bar[lb.at] : bar.low;
+                        const baseY = priceToY(anchorPrice);
+                        const isTop = lb.at === "high";
+                        const badgeY = isTop
+                            ? Math.max(mainTop + 12, baseY - 11)
+                            : Math.min(mainBottom - 4, baseY + 13);
+
+                        const hex = PALETTE_HEX[lb.color] || PALETTE_HEX.green;
+                        ctx.font = "bold 9px sans-serif";
+                        const tw = ctx.measureText(lb.text).width;
+                        const boxW = tw + 8;
+                        const boxH = 13;
+                        const bx = Math.min(width - padRight - boxW, Math.max(padLeft, cx - boxW / 2));
+
+                        ctx.fillStyle = hex;
+                        ctx.beginPath();
+                        ctx.roundRect(bx, badgeY - 10, boxW, boxH, 3);
+                        ctx.fill();
+
+                        ctx.fillStyle = "#090e1a";
+                        ctx.fillText(lb.text, bx + 4, badgeY - 0.5);
+                    }
+                });
+            }
+
+            function formatUpdatedDate(rawDateStr) {
+                if (!rawDateStr) return "";
+                const d = new Date(rawDateStr);
+                if (Number.isNaN(d.getTime())) return String(rawDateStr).trim();
+
+                const datePart = d.toLocaleDateString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                });
+                const timePart = d.toLocaleTimeString("en-GB", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false
+                });
+                return `${datePart}, ${timePart}`;
+            }
+
+            let toolsData = [];
+            try {
+                const res = await fetch("rsx2-data.json");
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const parsed = await res.json();
+                toolsData = Array.isArray(parsed) ? parsed : [];
+                await Promise.all(toolsData.map(async (tool) => {
+                    if (tool.scriptFile) {
+                        try {
+                            const txtRes = await fetch(tool.scriptFile);
+                            if (txtRes.ok) {
+                                if (!tool.script) {
+                                    tool.script = await txtRes.text();
+                                }
+                                const lastModHeader = txtRes.headers.get("Last-Modified");
+                                if (lastModHeader && !tool.updatedAt) {
+                                    tool.updatedAt = lastModHeader;
+                                }
+                            }
+                        } catch (e) {
+                            if (!tool.script) tool.script = "// Error loading script file";
+                        }
+                    }
+                }));
+            } catch (err) {
+                console.error("Failed to load rsx2-data.json:", err);
+                countBadge.textContent = "0 Tools";
+                mainChartSection.style.display = "none";
+                subChartSection.style.display = "none";
+                emptyState.classList.add("is-visible");
+                emptyMessage.textContent = "Unable to load rsx2-data.json. Please open via Live Server or web server.";
+                return;
+            }
+
+            const canvasRenderers = [];
+
+            const records = toolsData.map((tool, idx) => {
+                // รองรับทั้งโครงสร้างใหม่ ("pane": "price"|"sub") และโครงสร้างเก่า ("category": "main"|"sub")
+                const rawPane = (tool.pane || "").toLowerCase();
+                const rawCat = (tool.category || "").toLowerCase();
+                const pane = (rawPane === "sub" || (!rawPane && rawCat === "sub")) ? "sub" : "price";
+
+                const category = (rawCat && rawCat !== "main" && rawCat !== "sub")
+                    ? rawCat
+                    : "all-in-one";
+                const categoryLabel = CATEGORY_LABEL_MAP[category] || category.toUpperCase();
+
+                const toolId = (tool.id || tool.shortName || `TOOL_${idx}`).trim();
+                const shortName = (tool.shortName || toolId).trim();
+                const fullName = (tool.fullName || shortName).trim();
+                const description = (tool.description || "").trim();
+                const playstyle = (tool.playstyle || "").trim();
+                const pairsWith = Array.isArray(tool.pairsWith)
+                    ? tool.pairsWith.map((p) => String(p).trim()).filter(Boolean)
+                    : [];
+                const script = tool.script || "";
+                const formattedUpdated = formatUpdatedDate(tool.updatedAt);
+                const scriptLines = script ? script.split(/\r?\n/) : [];
+                const lineCount = scriptLines.length;
+                const firstNonEmptyLine = scriptLines.find(l => l.trim().length > 0) || scriptLines[0] || "";
+                const isCollapsible = lineCount > 1;
+
+                const card = document.createElement("article");
+                card.className = "rsx2-tool-card";
+                card.dataset.toolId = toolId.toLowerCase();
+                card.dataset.shortName = shortName.toLowerCase();
+                card.style.setProperty("--stagger-delay", `${Math.min(idx * 55, 400)}ms`);
+
+                // Header Row
+                const headerRow = document.createElement("div");
+                headerRow.className = "rsx2-tool-header";
+
+                const titleBlock = document.createElement("div");
+                titleBlock.className = "rsx2-tool-titles";
+
+                const badgeRow = document.createElement("div");
+                badgeRow.className = "rsx2-badge-row";
+
+                const shortTag = document.createElement("span");
+                shortTag.className = "rsx2-short-badge";
+                shortTag.textContent = shortName;
+
+                const panePill = document.createElement("span");
+                panePill.className = `rsx2-cat-pill ${pane === "price" ? "is-main" : "is-sub"}`;
+                panePill.textContent = pane === "price" ? "Main Chart" : "Sub-Chart";
+
+                const typeBadge = document.createElement("span");
+                typeBadge.className = "rsx2-type-badge";
+                typeBadge.textContent = categoryLabel;
+
+                badgeRow.append(shortTag, panePill, typeBadge);
+
+                if (formattedUpdated) {
+                    const updatedBadge = document.createElement("span");
+                    updatedBadge.className = "rsx2-updated-badge";
+                    updatedBadge.title = `Last modified: ${formattedUpdated}`;
+                    updatedBadge.innerHTML = `
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Updated ${formattedUpdated}</span>
+                    `;
+                    badgeRow.appendChild(updatedBadge);
+                }
+
+                const fullHeading = document.createElement("h3");
+                fullHeading.className = "rsx2-full-name";
+                fullHeading.textContent = fullName;
+
+                titleBlock.append(badgeRow, fullHeading);
+
+                const copyBtn = document.createElement("button");
+                copyBtn.type = "button";
+                copyBtn.className = "rsx2-copy-btn";
+                copyBtn.innerHTML = `
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span>Copy Script</span>
+                `;
+                copyBtn.addEventListener("click", () => copyScriptText(script, shortName));
+
+                headerRow.append(titleBlock, copyBtn);
+
+                // Description
+                const descEl = document.createElement("p");
+                descEl.className = "rsx2-tool-desc";
+                descEl.textContent = description;
+
+                // Playstyle & PairsWith Metadata
+                let playstyleTextEl = null;
+                const metaWrap = document.createElement("div");
+                metaWrap.className = "rsx2-meta-details";
+
+                if (playstyle) {
+                    const playstyleBox = document.createElement("div");
+                    playstyleBox.className = "rsx2-playstyle-box";
+                    playstyleBox.innerHTML = `
+                        <svg class="rsx2-playstyle-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    `;
+                    playstyleTextEl = document.createElement("span");
+                    playstyleTextEl.textContent = playstyle;
+                    playstyleBox.appendChild(playstyleTextEl);
+                    metaWrap.appendChild(playstyleBox);
+                }
+
+                if (pairsWith.length > 0) {
+                    const pairsRow = document.createElement("div");
+                    pairsRow.className = "rsx2-pairs-row";
+
+                    const pairsLabel = document.createElement("span");
+                    pairsLabel.className = "rsx2-pairs-label";
+                    pairsLabel.textContent = "Pairs with:";
+                    pairsRow.appendChild(pairsLabel);
+
+                    pairsWith.forEach((pairCode) => {
+                        const chip = document.createElement("button");
+                        chip.type = "button";
+                        chip.className = "rsx2-pair-chip";
+                        chip.title = `Jump to ${pairCode}`;
+                        chip.textContent = pairCode;
+                        chip.addEventListener("click", () => jumpToToolByIdOrName(pairCode));
+                        pairsRow.appendChild(chip);
+                    });
+
+                    metaWrap.appendChild(pairsRow);
+                }
+
+                // ==========================================
+                // 1. CHART PREVIEW BOX (PRIMARY SHOWCASE)
+                // ==========================================
+                let scenarioIdx = 0;
+                let simResult = evaluateRSX2Script(script, buildSampleBars(SAMPLE_SCENARIOS[scenarioIdx].id), pane);
+
+                const previewBox = document.createElement("div");
+                previewBox.className = "rsx2-chart-preview";
+
+                const chartTopBar = document.createElement("div");
+                chartTopBar.className = "rsx2-chart-topbar";
+
+                const chartTitleWrap = document.createElement("span");
+                chartTitleWrap.className = "rsx2-chart-title-wrap";
+                chartTitleWrap.innerHTML = `<span class="rsx2-live-dot"></span><span>CHART PREVIEW (${simResult.pane === "sub" ? "SUB-PANE" : "MAIN PRICE"})</span>`;
+
+                const chartActions = document.createElement("div");
+                chartActions.className = "rsx2-chart-actions";
+
+                const scenarioBtn = document.createElement("button");
+                scenarioBtn.type = "button";
+                scenarioBtn.className = "rsx2-chart-mini-btn";
+                scenarioBtn.title = "Switch simulated market condition";
+                scenarioBtn.textContent = `Market: ${SAMPLE_SCENARIOS[scenarioIdx].label}`;
+
+                const togglePreviewBtn = document.createElement("button");
+                togglePreviewBtn.type = "button";
+                togglePreviewBtn.className = "rsx2-chart-mini-btn";
+                togglePreviewBtn.textContent = "Hide";
+
+                chartActions.append(scenarioBtn, togglePreviewBtn);
+                chartTopBar.append(chartTitleWrap, chartActions);
+
+                const canvasWrap = document.createElement("div");
+                canvasWrap.className = "rsx2-chart-canvas-wrap";
+                const canvasEl = document.createElement("canvas");
+                canvasWrap.appendChild(canvasEl);
+
+                const legendBar = document.createElement("div");
+                legendBar.className = "rsx2-chart-legend";
+
+                const updateLegend = () => {
+                    legendBar.innerHTML = "";
+                    if (simResult.plots.length === 0 && simResult.labels.length === 0) {
+                        legendBar.innerHTML = `<span>Simulated OHLCV Chart</span>`;
+                        return;
+                    }
+                    simResult.plots.forEach(pl => {
+                        const item = document.createElement("span");
+                        item.className = "rsx2-legend-item";
+                        const mainCol = PALETTE_HEX[pl.colors[pl.colors.length - 1]] || PALETTE_HEX.cyan;
+                        item.innerHTML = `<span class="rsx2-legend-swatch" style="background:${mainCol};"></span><span>${escapeHtml(pl.title)} (${pl.style})</span>`;
+                        legendBar.appendChild(item);
+                    });
+                    simResult.labels.forEach(lb => {
+                        const item = document.createElement("span");
+                        item.className = "rsx2-legend-item";
+                        const col = PALETTE_HEX[lb.color] || PALETTE_HEX.green;
+                        item.innerHTML = `<span class="rsx2-legend-swatch" style="background:${col};border-radius:50%;"></span><span>Label: "${escapeHtml(lb.text)}"</span>`;
+                        legendBar.appendChild(item);
+                    });
+                };
+                updateLegend();
+
+                const redrawCanvas = () => {
+                    if (!previewBox.classList.contains("is-hidden")) {
+                        renderRSX2PreviewCanvas(canvasEl, simResult);
+                    }
+                };
+                canvasRenderers.push(redrawCanvas);
+
+                scenarioBtn.addEventListener("click", () => {
+                    scenarioIdx = (scenarioIdx + 1) % SAMPLE_SCENARIOS.length;
+                    const nextScen = SAMPLE_SCENARIOS[scenarioIdx];
+                    scenarioBtn.textContent = `Market: ${nextScen.label}`;
+                    simResult = evaluateRSX2Script(script, buildSampleBars(nextScen.id), pane);
+                    updateLegend();
+                    redrawCanvas();
+                });
+
+                togglePreviewBtn.addEventListener("click", () => {
+                    const hidden = previewBox.classList.toggle("is-hidden");
+                    togglePreviewBtn.textContent = hidden ? "Show" : "Hide";
+                    if (!hidden) redrawCanvas();
+                });
+
+                previewBox.append(chartTopBar, canvasWrap, legendBar);
+
+                // ==========================================
+                // 2. SINGLE-LINE COLLAPSED SCRIPT BOX
+                // ==========================================
+                const scriptWrap = document.createElement("div");
+                scriptWrap.className = "rsx2-script-box";
+
+                const scriptTopBar = document.createElement("div");
+                scriptTopBar.className = "rsx2-script-topbar";
+
+                const topBarLabel = document.createElement("span");
+                topBarLabel.textContent = `SCRIPT (${shortName}) · ${lineCount} lines`;
+                scriptTopBar.appendChild(topBarLabel);
+
+                const preEl = document.createElement("pre");
+                const codeEl = document.createElement("code");
+                codeEl.innerHTML = highlightRSX2Script(script);
+                preEl.appendChild(codeEl);
+
+                scriptWrap.append(scriptTopBar, preEl);
+
+                if (isCollapsible) {
+                    scriptWrap.classList.add("is-collapsible", "is-collapsed");
+
+                    const toggleBtn = document.createElement("button");
+                    toggleBtn.type = "button";
+                    toggleBtn.className = "rsx2-script-toggle-btn";
+                    toggleBtn.setAttribute("aria-expanded", "false");
+                    toggleBtn.innerHTML = `
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                        <span>View Code</span>
+                    `;
+                    scriptTopBar.appendChild(toggleBtn);
+
+                    const oneLineBar = document.createElement("div");
+                    oneLineBar.className = "rsx2-script-one-line";
+                    oneLineBar.title = "Click to view full script";
+
+                    const oneLineCode = document.createElement("code");
+                    oneLineCode.className = "rsx2-one-line-code";
+                    oneLineCode.innerHTML = highlightRSX2Script(firstNonEmptyLine);
+
+                    const oneLineHint = document.createElement("span");
+                    oneLineHint.className = "rsx2-one-line-hint";
+                    oneLineHint.textContent = `+${lineCount - 1} more lines`;
+
+                    oneLineBar.append(oneLineCode, oneLineHint);
+                    scriptWrap.appendChild(oneLineBar);
+
+                    const toggleScriptExpand = () => {
+                        const isNowCollapsed = scriptWrap.classList.toggle("is-collapsed");
+                        toggleBtn.setAttribute("aria-expanded", String(!isNowCollapsed));
+                        toggleBtn.querySelector("span").textContent = isNowCollapsed ? "View Code" : "Hide Code";
+                    };
+
+                    toggleBtn.addEventListener("click", toggleScriptExpand);
+                    oneLineBar.addEventListener("click", toggleScriptExpand);
+                }
+
+                card.append(headerRow, descEl);
+                if (metaWrap.children.length > 0) {
+                    card.appendChild(metaWrap);
+                }
+                card.append(previewBox, scriptWrap);
+
+                if (pane === "price") {
+                    mainToolsList.appendChild(card);
+                } else {
+                    subToolsList.appendChild(card);
+                }
+
+                return {
+                    id: toolId,
+                    pane,
+                    category,
+                    categoryLabel,
+                    shortName,
+                    fullName,
+                    description,
+                    playstyle,
+                    pairsWith,
+                    element: card,
+                    shortTag,
+                    fullHeading,
+                    descEl,
+                    playstyleTextEl,
+                    redrawCanvas
+                };
+            });
+
+            // ==========================================
+            // BUILD CATEGORY FILTER PILLS (14 TYPES)
+            // ==========================================
+            let activePane = "all";
+            let activeCategory = "all";
+            let activeQuery = "";
+
+            function buildCategoryPills() {
+                categoryFilterBar.innerHTML = "";
+
+                const allBtn = document.createElement("button");
+                allBtn.type = "button";
+                allBtn.className = "rsx2-cat-filter-btn is-active";
+                allBtn.dataset.catFilter = "all";
+                allBtn.innerHTML = `<span>All Types</span><span class="rsx2-cat-filter-count">${records.length}</span>`;
+                categoryFilterBar.appendChild(allBtn);
+
+                TOOL_CATEGORIES.forEach((cat) => {
+                    const count = records.filter((r) => r.category === cat.id).length;
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "rsx2-cat-filter-btn";
+                    btn.dataset.catFilter = cat.id;
+                    btn.innerHTML = `<span>${cat.label}</span><span class="rsx2-cat-filter-count">${count}</span>`;
+                    categoryFilterBar.appendChild(btn);
+                });
+
+                categoryFilterBar.querySelectorAll(".rsx2-cat-filter-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        categoryFilterBar.querySelectorAll(".rsx2-cat-filter-btn").forEach((b) => b.classList.remove("is-active"));
+                        btn.classList.add("is-active");
+                        activeCategory = btn.dataset.catFilter || "all";
+                        renderFilteredTools();
+                    });
+                });
+            }
+
+            buildCategoryPills();
+
+            function resetAllFilters() {
+                activePane = "all";
+                activeCategory = "all";
+                activeQuery = "";
+
+                document.querySelectorAll("[data-pane-filter]").forEach((b) => {
+                    const isAll = b.dataset.paneFilter === "all";
+                    b.classList.toggle("is-active", isAll);
+                    b.setAttribute("aria-selected", String(isAll));
+                });
+
+                categoryFilterBar.querySelectorAll(".rsx2-cat-filter-btn").forEach((b) => {
+                    b.classList.toggle("is-active", b.dataset.catFilter === "all");
+                });
+
+                const searchInput = document.getElementById("topbarSearchInput");
+                if (searchInput && searchInput.value) {
+                    searchInput.value = "";
+                    searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+                }
+
+                renderFilteredTools();
+            }
+
+            resetFiltersBtn.addEventListener("click", resetAllFilters);
+
+            // กดชิป PairsWith เพื่อเลื่อนไปหาเครื่องมือนั้นๆ
+            function jumpToToolByIdOrName(targetKey) {
+                const key = targetKey.trim().toLowerCase();
+                const found = records.find(
+                    (r) => r.id.toLowerCase() === key || r.shortName.toLowerCase() === key
+                );
+                if (!found) {
+                    showCopyToast(`Tool "${targetKey}" is not in the list yet.`);
+                    return;
+                }
+
+                // ถ้าถูกซ่อนด้วยตัวกรอง ให้รีเซ็ตตัวกรองก่อน
+                if (found.element.style.display === "none") {
+                    resetAllFilters();
+                }
+
+                found.element.classList.remove("naj-search-target-highlight");
+                found.element.scrollIntoView({ behavior: "smooth", block: "center" });
+                requestAnimationFrame(() => {
+                    found.element.classList.add("naj-search-target-highlight");
+                });
+            }
+
+            requestAnimationFrame(() => {
+                canvasRenderers.forEach(fn => fn());
+                setTimeout(() => {
+                    records.forEach((r) => {
+                        r.element.classList.add("is-revealed");
+                        r.redrawCanvas();
+                    });
+                }, 120);
+            });
+
+            window.addEventListener("resize", () => {
+                canvasRenderers.forEach(fn => fn());
+            });
+
+            // Highlight tool if navigated from Global Search (?tool=TH_v4b1)
+            const params = new URLSearchParams(window.location.search);
+            const targetTool = (params.get("tool") || "").trim().toLowerCase();
+            if (targetTool) {
+                const found = records.find(
+                    (r) => r.shortName.toLowerCase() === targetTool || r.id.toLowerCase() === targetTool
+                );
+                if (found) {
+                    setTimeout(() => {
+                        found.element.scrollIntoView({ behavior: "smooth", block: "center" });
+                        found.element.classList.add("naj-search-target-highlight");
+                    }, 220);
+                }
+            }
+
+            const highlightText = (text, query) => {
+                if (window.NAJSearch && typeof window.NAJSearch.buildHighlightedFragment === "function") {
+                    return window.NAJSearch.buildHighlightedFragment(text, query);
+                }
+                return document.createTextNode(text);
+            };
+
+            const computeScore = (rec, query) => {
+                if (window.NAJSearch && typeof window.NAJSearch.scoreTextFields === "function") {
+                    return window.NAJSearch.scoreTextFields(
+                        [
+                            { text: rec.id, weight: 1.3 },
+                            { text: rec.shortName, weight: 1.3 },
+                            { text: rec.fullName, weight: 1.15 },
+                            { text: rec.category, weight: 1.1 },
+                            { text: rec.description, weight: 0.95 },
+                            { text: rec.playstyle, weight: 0.9 },
+                            { text: rec.pairsWith.join(" "), weight: 0.85 }
+                        ],
+                        query
+                    ).score;
+                }
+                const q = query.toLowerCase();
+                const haystack = `${rec.id} ${rec.shortName} ${rec.fullName} ${rec.category} ${rec.description} ${rec.playstyle} ${rec.pairsWith.join(" ")}`.toLowerCase();
+                return haystack.includes(q) ? 1 : 0;
+            };
+
+            function renderFilteredTools() {
+                const q = activeQuery.trim();
+                let mainVisible = 0;
+                let subVisible = 0;
+
+                records.forEach((rec) => {
+                    const paneMatch = activePane === "all" || rec.pane === activePane;
+                    const catMatch = activeCategory === "all" || rec.category === activeCategory;
+                    const textMatch = q ? computeScore(rec, q) > 0 : true;
+                    const show = paneMatch && catMatch && textMatch;
+
+                    rec.element.style.display = show ? "flex" : "none";
+                    if (show) {
+                        if (rec.pane === "price") mainVisible++;
+                        else subVisible++;
+                        rec.redrawCanvas();
+                    }
+
+                    rec.shortTag.replaceChildren(highlightText(rec.shortName, q));
+                    rec.fullHeading.replaceChildren(highlightText(rec.fullName, q));
+                    rec.descEl.replaceChildren(highlightText(rec.description, q));
+                    if (rec.playstyleTextEl) {
+                        rec.playstyleTextEl.replaceChildren(highlightText(rec.playstyle, q));
+                    }
+                });
+
+                mainChartSection.style.display = mainVisible > 0 ? "flex" : "none";
+                subChartSection.style.display = subVisible > 0 ? "flex" : "none";
+
+                const totalVisible = mainVisible + subVisible;
+                const hasFilter = q || activePane !== "all" || activeCategory !== "all";
+                countBadge.textContent = hasFilter
+                    ? `${totalVisible} / ${records.length} Tools`
+                    : `${records.length} Tools`;
+
+                if (totalVisible === 0) {
+                    emptyState.classList.add("is-visible");
+                    emptyMessage.textContent = q
+                        ? `No RSX2 tools found matching "${q}"`
+                        : "No tools found in the selected pane or category.";
+                } else {
+                    emptyState.classList.remove("is-visible");
+                }
+            }
+
+            renderFilteredTools();
+
+            // Pane Tabs
+            document.querySelectorAll("[data-pane-filter]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll("[data-pane-filter]").forEach((b) => {
+                        b.classList.remove("is-active");
+                        b.setAttribute("aria-selected", "false");
+                    });
+                    btn.classList.add("is-active");
+                    btn.setAttribute("aria-selected", "true");
+                    activePane = btn.dataset.paneFilter || "all";
+                    renderFilteredTools();
+                });
+            });
+
+            if (window.NAJSearch && typeof window.NAJSearch.onSearch === "function") {
+                window.NAJSearch.onSearch((query) => {
+                    activeQuery = query;
+                    renderFilteredTools();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

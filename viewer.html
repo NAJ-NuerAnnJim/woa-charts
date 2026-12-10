@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Airport Chart Viewer | NAJ - WoA</title>
+    <title>Airport Chart Viewer | NAJ Hub</title>
     <link rel="icon" type="image/png" href="web-data/picture/Logoicon1.png">
     <script>
         if (localStorage.getItem("app_theme") === "dark") {
@@ -17,7 +17,7 @@
         <!-- แถบควบคุมด้านบน -->
         <div class="viewer-toolbar">
             <div class="viewer-title-group">
-                <a href="index.html" id="backToDirectoryBtn" class="viewer-back-btn" title="Back to Directory (ESC)">
+                <a href="charts.html" id="backToDirectoryBtn" class="viewer-back-btn" title="Back to WoA Charts (ESC)">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="19" y1="12" x2="5" y2="12"></line>
                         <polyline points="12 19 5 12 12 5"></polyline>
@@ -28,7 +28,7 @@
                 <span class="viewer-iata-badge" id="viewerIata">---</span>
                 <div class="viewer-name-wrap">
                     <h1 id="viewerTitle">Loading Chart...</h1>
-                    <span id="viewerSubtitle">NAJ - WoA Charts</span>
+                    <span id="viewerSubtitle">NAJ Hub - WoA Charts</span>
                 </div>
             </div>
 
@@ -84,7 +84,7 @@
             <img id="viewerImage" src="" alt="Airport Chart Preview" draggable="false">
             <div id="viewerErrorState" class="viewer-error-state" style="display: none;">
                 <p>Unable to load the requested airport chart.</p>
-                <a href="index.html" class="primary-btn" style="text-decoration: none;">Return to Directory</a>
+                <a href="charts.html" class="primary-btn" style="text-decoration: none;">Return to WoA Charts</a>
             </div>
         </div>
 
@@ -446,8 +446,8 @@
                     : displayLocation;
 
                 document.title = hasMultiple
-                    ? `${displayIata} (${activeChart.name}) - ${displayName} | NAJ - WoA`
-                    : `${displayIata} - ${displayName} | NAJ - WoA`;
+                    ? `${displayIata} (${activeChart.name}) - ${displayName} | NAJ Hub`
+                    : `${displayIata} - ${displayName} | NAJ Hub`;
 
                 // เก็บชื่อผังปัจจุบันไว้บน data attribute สำหรับเมนูคลิกขวา (Download Chart)
                 viewerImage.dataset.chartName = hasMultiple ? activeChart.name : "";
@@ -503,7 +503,7 @@
             }
 
             if (airportCharts.length === 0) {
-                document.title = "Chart Not Found - NAJ - WoA Charts";
+                document.title = "Chart Not Found | NAJ Hub";
                 viewerIata.textContent = "N/A";
                 viewerTitle.textContent = "Airport Chart Not Found";
                 viewerSubtitle.textContent = "Please select an airport from the directory";
@@ -562,9 +562,9 @@
 
             const goBackToDirectory = () => {
                 if (typeof navigateTo === "function") {
-                    navigateTo("index.html");
+                    navigateTo("charts.html");
                 } else {
-                    window.location.href = "index.html";
+                    window.location.href = "charts.html";
                 }
             };
 

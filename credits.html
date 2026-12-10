@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Credits | NAJ - WoA</title>
+    <title>Credits | NAJ Hub</title>
     <link rel="icon" type="image/png" href="web-data/picture/Logoicon1.png">
     <script>
         if (localStorage.getItem("app_theme") === "dark") {
@@ -21,7 +21,7 @@
             <div class="topbar-left">
                 <a href="index.html" class="logo">
                     <img src="web-data/picture/Logoicon1.png" alt="Logo">
-                    <span id="logoText" class="logo-text">NAJ | WoA Charts</span>
+                    <span id="logoText" class="logo-text">NAJ Hub</span>
                 </a>
             </div>
 
@@ -40,9 +40,11 @@
 
         <div class="menu-card">
             <h2>Menu</h2>
-            <button onclick="navigateTo('index.html')" style="--menu-index: 0;">WoA Charts</button>
-            <button onclick="navigateTo('credits.html')" style="--menu-index: 1;">Credits</button>
-            <button onclick="navigateTo('settings.html')" class="settings-btn" title="Settings" aria-label="Settings" style="--menu-index: 2;">
+            <button onclick="navigateTo('index.html')" style="--menu-index: 0;">Home</button>
+            <button onclick="navigateTo('charts.html')" style="--menu-index: 1;">WoA Charts</button>
+            <button onclick="navigateTo('rsx2.html')" style="--menu-index: 2;">RSX2 Tools</button>
+            <button onclick="navigateTo('credits.html')" style="--menu-index: 3;">Credits</button>
+            <button onclick="navigateTo('settings.html')" class="settings-btn" title="Settings" aria-label="Settings" style="--menu-index: 4;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -58,14 +60,14 @@
         <div class="settings-wrapper">
             <div class="settings-header reveal-section" style="--stagger-delay: 0ms;">
                 <h1>Credits &amp; Disclaimer</h1>
-                <p>Source attributions and usage policy for NAJ - WoA Charts.</p>
+                <p>Source attributions and usage policy for NAJ Multi-Game Utility Hub.</p>
             </div>
 
             <!-- Section 1: Airport Charts Source -->
             <section class="settings-card reveal-section" style="--stagger-delay: 75ms;">
-                <h2 class="settings-section-title">Airport Charts Source</h2>
+                <h2 class="settings-section-title">WoA Airport Charts Source</h2>
                 <p class="credits-body-text">
-                    All airport ground charts and reference diagrams featured on this website are sourced from <strong>WoA Info</strong>. Full credit goes to the original creators and contributors who compiled and maintained these resources.
+                    All airport ground charts and reference diagrams featured in the WoA section are sourced from <strong>WoA Info</strong>. Full credit goes to the original creators and contributors who compiled and maintained these resources.
                 </p>
 
                 <a href="https://sites.google.com/view/woainfo" target="_blank" rel="noopener noreferrer" class="credits-source-box">
@@ -89,10 +91,10 @@
                 <h2 class="settings-section-title">Non-Commercial Use Policy</h2>
                 <div class="credits-notice-box">
                     <p class="credits-body-text">
-                        <strong>No Commercial Intent:</strong> This website is a non-profit fan-made utility created strictly for personal, educational, and community gameplay assistance in <em>World of Airports (WoA)</em>.
+                        <strong>No Commercial Intent:</strong> This website is a non-profit fan-made utility created strictly for personal, educational, and community gameplay assistance across <em>World of Airports (WoA)</em> and <em>RSX2</em>.
                     </p>
                     <p class="credits-body-text">
-                        We do not claim ownership over any of the original chart graphics, nor do we monetize, sell, or use these materials for any commercial purpose whatsoever. If you are an original creator and wish to request updates or removal, please contact us via the links in the footer.
+                        We do not claim ownership over any third-party chart graphics, nor do we monetize, sell, or use these materials for any commercial purpose whatsoever. If you are an original creator and wish to request updates or removal, please contact us via the links in the footer.
                     </p>
                 </div>
             </section>
@@ -102,8 +104,8 @@
                 <h2 class="settings-section-title">Website Development</h2>
                 <div class="setting-item">
                     <div class="setting-info">
-                        <span class="setting-title">NAJ - WoA Charts Hub</span>
-                        <span class="setting-desc">Interface design, search directory, and high-resolution chart viewer developed by <strong>NAJ Team</strong>.</span>
+                        <span class="setting-title">NAJ Multi-Game Hub</span>
+                        <span class="setting-desc">Interface design, search directory, high-resolution chart viewer, and RSX2 script repository developed by <strong>NAJ Team</strong>.</span>
                     </div>
                     <a href="https://github.com/NAJ-NuerAnnJim" target="_blank" rel="noopener noreferrer" class="credits-github-btn">GitHub</a>
                 </div>
@@ -121,15 +123,16 @@
                     <img src="web-data/picture/Logoicon1.png" alt="Logo">
                     <span>NAJ</span>
                 </a>
-                <p class="footer-desc">WoA charts hub. You can find the latest charts and updates here.</p>
+                <p class="footer-desc">Multi-game utility &amp; reference hub for WoA and RSX2.</p>
             </div>
 
             <div class="footer-links-group">
                 <div class="footer-col">
-                    <h4>Quick Links</h4>
+                    <h4>Games &amp; Pages</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="charts.html">Charts</a></li>
+                        <li><a href="index.html">Home Hub</a></li>
+                        <li><a href="charts.html">WoA Charts</a></li>
+                        <li><a href="rsx2.html">RSX2 Tools</a></li>
                         <li><a href="credits.html">Credits</a></li>
                         <li><a href="settings.html">Settings</a></li>
                     </ul>

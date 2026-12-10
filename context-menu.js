@@ -1,5 +1,5 @@
 /**
- * Custom Context Menu for NAJ - WoA Charts
+ * Custom Context Menu for NAJ Hub
  * Replaces the default browser right-click menu with a custom UI
  * across the entire site (including text inputs) and supports
  * downloading airport charts directly from the viewer.
@@ -51,7 +51,6 @@
                 transform: scale(1) translateY(0);
             }
 
-            /* Dark Mode & Viewer Page Dark Theme */
             html.dark-mode .naj-ctx-menu,
             body.dark-mode .naj-ctx-menu,
             body.viewer-page-body .naj-ctx-menu {
@@ -180,7 +179,6 @@
                 flex-shrink: 0;
             }
 
-            /* Notification Toast */
             .naj-ctx-toast {
                 position: fixed;
                 bottom: 24px;
@@ -230,6 +228,7 @@
         selectAll: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>`,
         clear: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
         map: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>`,
+        code: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
         settings: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
     };
 
@@ -312,9 +311,6 @@
         return TEXT_INPUT_TYPES.has(type) ? el : null;
     }
 
-    /**
-     * Download an image file cleanly using Blob (with direct-link fallback).
-     */
     async function downloadImageFile(imageUrl, suggestedName) {
         if (!imageUrl) {
             showToast("No image available to download");
@@ -540,7 +536,7 @@
             return items;
         }
 
-        // 3. Check if user right-clicked an airport chart card on index.html
+        // 3. Check if user right-clicked an airport chart card on charts.html
         const chartCard = target.closest(".chart-list-item");
         if (chartCard) {
             const href = chartCard.getAttribute("href");
@@ -611,7 +607,7 @@
 
         // 6. General Navigation & Theme Controls
         if (!chartCard && !linkEl && !selectedText) {
-            items.push({ type: "header", label: "NAJ - WoA Charts" });
+            items.push({ type: "header", label: "NAJ Hub" });
         }
 
         items.push({
@@ -638,6 +634,11 @@
             label: "WoA Charts Directory",
             icon: ICONS.map,
             action: () => goToPage("charts.html")
+        });
+        items.push({
+            label: "RSX2 Trading Tools",
+            icon: ICONS.code,
+            action: () => goToPage("rsx2.html")
         });
         items.push({
             label: "Settings",
@@ -711,7 +712,6 @@
             menuEl.appendChild(btn);
         });
 
-        // Position within viewport bounds
         menuEl.classList.add("is-open");
         const menuRect = menuEl.getBoundingClientRect();
         const padding = 10;
@@ -738,7 +738,6 @@
     // ==========================================
     // 4. EVENT LISTENERS
     // ==========================================
-    // Prevent losing text selection highlight inside inputs when clicking menu buttons
     menuEl.addEventListener("mousedown", (e) => {
         e.preventDefault();
     });

@@ -1,0 +1,203 @@
+[
+  {
+    "id": "TH",
+    "pane": "price",
+    "category": "all-in-one",
+    "shortName": "TH_v4b1",
+    "fullName": "Trade Helper version 4 build 1",
+    "description": "เครื่องมือครบวงจร รวมเมฆบอกเทรนด์ เส้น Trailing Stop กรอบความผันผวน และจุดเตือนวันประกาศดอกเบี้ยในตัวเดียว",
+    "pairsWith": ["BM", "TR", "RBXM"],
+    "playstyle": "All-Rounder — เล่นได้ทั้งตลาดออกข้างและตลาดมีเทรนด์ เหมาะกับคนอยากเปิดจอหลักตัวเดียวจบ",
+    "scriptFile": "rsx2-scripts/TH_v4b1.txt"
+  },
+  {
+    "id": "BSL",
+    "pane": "price",
+    "category": "reversal",
+    "shortName": "BSL_v1b1",
+    "fullName": "Buy Sell Lines version 1 build 1",
+    "description": "เส้นค่าเฉลี่ยจุดเข้าซื้อ (เขียว) จุดขายทำกำไร (แดง) และราคากลาง (เทา) ที่ปรับระยะตามความผันผวนอัตโนมัติ",
+    "pairsWith": ["TR", "BM", "WV"],
+    "playstyle": "Scalping / Range Trading — เน้นเก็บสั้น ช้อนแนวรับขายแนวต้านตอนกราฟแกว่งสุ่มออกข้าง",
+    "scriptFile": "rsx2-scripts/BSL_v1b1.txt"
+  },
+  {
+    "id": "PS",
+    "pane": "price",
+    "category": "trend",
+    "shortName": "PS_v2b1",
+    "fullName": "Profit Shield version 2 build 1",
+    "description": "เมฆบอกทิศทางเทรนด์พร้อมแถบ Trailing Stop สีเขียว-แดง ช่วยล็อกกำไรและบอกจุดออกเมื่อเทรนด์จบ",
+    "pairsWith": ["TR", "TS", "RBXM"],
+    "playstyle": "Trend Following — เน้นถือรันกำไรคำใหญ่ตามเทรนด์ ลดอาการขายหมูเวลาตลาดพุ่งแรง",
+    "scriptFile": "rsx2-scripts/PS_v2b1.txt"
+  },
+  {
+    "id": "TRB",
+    "pane": "price",
+    "category": "trend",
+    "shortName": "TRB_v1b1",
+    "fullName": "Trend Ribbon version 1 build 1",
+    "description": "ริบบิ้นเส้นค่าเฉลี่ย 4 ระยะซ้อนเป็นชั้นเมฆ ใช้ดูความแข็งแรงและการเรียงตัวของเทรนด์ขาขึ้น-ขาลง",
+    "pairsWith": ["TCM", "TS", "WV"],
+    "playstyle": "Trend Following — รอให้เส้นทั้ง 4 เรียงตัวกางออกเป็นแพ แล้วหาจังหวะเข้าตามน้ำตอนราคาย่อแตะเส้นกลาง",
+    "scriptFile": "rsx2-scripts/TRB_v1b1.txt"
+  },
+  {
+    "id": "PX",
+    "pane": "price",
+    "category": "breakout",
+    "shortName": "PX_v1b1",
+    "fullName": "Price Box version 1 build 1",
+    "description": "ตีกรอบเพดานราคาสูงสุดและพื้นราคาต่ำสุดในรอบ 20 แท่ง พร้อมแจ้งเตือนเมื่อราคาเบรกทะลุกรอบ",
+    "pairsWith": ["WV", "TS", "TR"],
+    "playstyle": "Breakout / Box Trading — เล่นเด้งในกรอบสี่เหลี่ยม หรือรอเข้าตามน้ำทันทีที่ราคาทะลุกรอบพร้อมวอลุ่ม",
+    "scriptFile": "rsx2-scripts/PX_v1b1.txt"
+  },
+  {
+    "id": "SA",
+    "pane": "price",
+    "category": "volatility",
+    "shortName": "SA_v1b1",
+    "fullName": "Snap Alert version 1 build 1",
+    "description": "เตือนเมื่อแท่งเทียนวิ่งทางเดียวติดกัน 4 แท่ง เตือนแท่งกระชากผิดปกติ และแสดงเส้นราคากลางที่ไม่โดนไส้หลอกดึงเพี้ยน",
+    "pairsWith": ["BSL", "BM", "PX"],
+    "playstyle": "Counter-Spike / Sniper — ดักจังหวะกราฟวิ่งตึงตัวเกินไป และใช้หลบจังหวะแท่งเทียนสะบัดหลอก",
+    "scriptFile": "rsx2-scripts/SA_v1b1.txt"
+  },
+  {
+    "id": "LRC",
+    "pane": "price",
+    "category": "trend",
+    "shortName": "LRC_v1b1",
+    "fullName": "Linear Regression Channel version 1 build 1",
+    "description": "ท่อแนวโน้มเชิงสถิติคำนวณจากความชันเส้นตรง (Linear Regression) ช่วยกรองไส้เทียนกระชากหลอกในกราฟสุ่ม",
+    "pairsWith": ["TCM", "BM", "TR"],
+    "playstyle": "Channel Trend — เล่นตามสีความชันของแกนกลาง ซื้อเมื่อราคาแตะขอบล่างในท่อขาขึ้น และขายเมื่อแตะขอบบนในท่อขาลง",
+    "scriptFile": "rsx2-scripts/LRC_v1b1.txt"
+  },
+  {
+    "id": "RG",
+    "pane": "price",
+    "category": "risk",
+    "shortName": "RG_v1b1",
+    "fullName": "Risk Guard version 1 build 1",
+    "description": "คำนวณเส้นตัดขาดทุน (SL) และเป้าทำกำไร 2 เท่า (TP 2R) ตามความผันผวน พร้อมเตือนเมื่อตลาดแกว่งแรงผิดปกติ",
+    "pairsWith": ["PS", "BSL", "PX"],
+    "playstyle": "Risk Management — ใช้กำหนดจุดยอมแพ้และเป้าทำกำไรอัตโนมัติ ช่วยคุมความเสี่ยงไม่ให้พอร์ตแตกตอนกราฟสะบัด",
+    "scriptFile": "rsx2-scripts/RG_v1b1.txt"
+  },
+  {
+    "id": "QS",
+    "pane": "price",
+    "category": "scalp",
+    "shortName": "QS_v1b1",
+    "fullName": "Quick Scalp version 1 build 1",
+    "description": "เครื่องมือสายเก็งกำไรระยะสั้นมาก ใช้เส้นค่าเฉลี่ยความเร็วสูง HMA 5 ผสมกับ Williams %R จับจังหวะเด้ง 1-3 แท่ง",
+    "pairsWith": ["TR", "BM", "WV"],
+    "playstyle": "Ultra-Fast Scalping — เน้นเข้าไวออกไว เก็บกำไรคำเล็กถี่ๆ ในช่วงที่ตลาดแกว่งตัวเร็ว",
+    "scriptFile": "rsx2-scripts/QS_v1b1.txt"
+  },
+
+
+
+  {
+    "id": "BM",
+    "pane": "sub",
+    "category": "reversal",
+    "shortName": "BM_v3b1",
+    "fullName": "Bounce Meter version 3 build 1",
+    "description": "มาตรวัดระยะตึงตัวทางสถิติ (Z-Score) พร้อมแท่งแรงส่งและตัวกรองตลาดออกข้าง สำหรับหาจุดเด้งกลับตัว",
+    "pairsWith": ["BSL", "TH", "SA"],
+    "playstyle": "Mean Reversion — รอให้กราฟดิ่งหรือพุ่งทะลุกรอบสถิติ (-2 / +2) แล้วดักเข้าตอนแท่งแรงส่งเริ่มพลิกสี",
+    "scriptFile": "rsx2-scripts/BM_v3b1.txt"
+  },
+  {
+    "id": "TR",
+    "pane": "sub",
+    "category": "regime",
+    "shortName": "TR_v1b1",
+    "fullName": "Trade Radar version 1 build 1",
+    "description": "เรดาร์แยกแยะสภาวะตลาดว่ากำลังแกว่งสุ่มออกข้าง (เส้นเทา) หรือวิ่งเป็นเทรนด์จริงจัง (เส้นทอง) พร้อมจับวอลุ่มพุ่ง",
+    "pairsWith": ["BSL", "PS", "PX"],
+    "playstyle": "Regime Filter — ใช้เป็นตัวตัดสินใจหลักก่อนเข้าไม้ ว่าตอนนี้ควรใช้แผนช้อนสั้นหรือแผนถือรันเทรนด์",
+    "scriptFile": "rsx2-scripts/TR_v1b1.txt"
+  },
+  {
+    "id": "TS",
+    "pane": "sub",
+    "category": "momentum",
+    "shortName": "TS_v1b1",
+    "fullName": "Trend Speed version 1 build 1",
+    "description": "มาตรวัดความเร็วการเคลื่อนที่ของราคาและเส้นอัตราเร่ง ช่วยดูว่ารอบวิ่งกำลังเร่งเครื่องหรือเริ่มหมดแรง",
+    "pairsWith": ["PS", "PX", "WV"],
+    "playstyle": "Momentum / Early Exit — ใช้เช็กความแรงตอนราคาวิ่ง และชิงแบ่งขายทำกำไรก่อนกราฟจะหักหัวกลับ",
+    "scriptFile": "rsx2-scripts/TS_v1b1.txt"
+  },
+  {
+    "id": "WV",
+    "pane": "sub",
+    "category": "volume",
+    "shortName": "WV_v1b1",
+    "fullName": "Whale Volume version 1 build 1",
+    "description": "ตรวจจับวอลุ่มซื้อขายที่สูงกว่าค่าเฉลี่ยเกิน 2 เท่า และเปลี่ยนเป็นแท่งสีทองเพื่อเตือนจังหวะเงินก้อนใหญ่เข้า",
+    "pairsWith": ["PX", "BSL", "TS"],
+    "playstyle": "Whale Tracking / Confirmation — ใช้ยืนยันแรงซื้อขายจริงก่อนกดตามน้ำตอนเบรกเอาท์ หรือจับจุดกลับตัวท้ายรอบ",
+    "scriptFile": "rsx2-scripts/WV_v1b1.txt"
+  },
+  {
+    "id": "RBXM",
+    "pane": "sub",
+    "category": "macro",
+    "shortName": "RBXM_v1b1",
+    "fullName": "RBX Macro version 1 build 1",
+    "description": "ติดตามอัตราดอกเบี้ย เงินเฟ้อ ส่วนต่างดอกเบี้ยจริง และแจ้งเตือนวันประชุมตัดสินดอกเบี้ยในเกม",
+    "pairsWith": ["PS", "TH", "WV"],
+    "playstyle": "Event & Macro Guard — ใช้ดูทิศทางสภาพคล่องระยะกลาง และลดความเสี่ยงในวันที่ตลาดมีข่าวดอกเบี้ยแรง",
+    "scriptFile": "rsx2-scripts/RBXM_v1b1.txt"
+  },
+  {
+    "id": "TCM",
+    "pane": "sub",
+    "category": "trend",
+    "shortName": "TCM_v1b1",
+    "fullName": "Trend Compass version 1 build 1",
+    "description": "มาตรวัดคะแนนเทรนด์ (-100 ถึง +100) รวมทิศทางราคา 3 ระยะเข้ากับแรงซื้อขายและตัวกรองความแรงเทรนด์",
+    "pairsWith": ["TRB", "LRC", "PS"],
+    "playstyle": "Trend Confirmation — ใช้เช็กภาพรวมทิศทางก่อนกดออเดอร์ เล่นฝั่งซื้อเมื่อแท่งเขียวเหนือ 0 และเล่นฝั่งขายเมื่อแท่งแดงต่ำกว่า 0",
+    "scriptFile": "rsx2-scripts/TCM_v1b1.txt"
+  },
+  {
+    "id": "VPC",
+    "pane": "sub",
+    "category": "correlation",
+    "shortName": "VPC_v1b1",
+    "fullName": "Volume Price Correlation version 1 build 1",
+    "description": "วัดค่าสหสัมพันธ์ระหว่างราคากับวอลุ่มและ VWAP เพื่อแยกแยะการขึ้นจริงออกจากกับดักราคาพุ่งไร้วอลุ่ม",
+    "pairsWith": ["PX", "WV", "TRB"],
+    "playstyle": "Divergence & Trap Filter — ใช้คัดกรองสัญญาณหลอกก่อนกดตามน้ำ ป้องกันการติดดอยตอนกราฟลากหลอก",
+    "scriptFile": "rsx2-scripts/VPC_v1b1.txt"
+  },
+  {
+    "id": "FCY",
+    "pane": "sub",
+    "category": "session",
+    "shortName": "FCY_v1b1",
+    "fullName": "FOMC Cycle version 1 build 1",
+    "description": "ติดตามรอบนับถอยหลังวันประกาศดอกเบี้ยในเกมและระดับเปอร์เซ็นไทล์ความผันผวนของรอบตลาด",
+    "pairsWith": ["RBXM", "TH", "RG"],
+    "playstyle": "Cycle & Event Timing — ใช้เตรียมรับมือช่วงตลาดบีบตัวก่อนประกาศดอกเบี้ย และปรับแผนตอนความผันผวนพุ่ง",
+    "scriptFile": "rsx2-scripts/FCY_v1b1.txt"
+  },
+  {
+    "id": "QNT",
+    "pane": "sub",
+    "category": "experimental",
+    "shortName": "QNT_v1b1",
+    "fullName": "Quantum Chaos Engine version 1 build 1",
+    "description": "สูตรทดลองเชิงสถิติคำนวณอัตราส่วนแรงส่งเทียบกับการสุ่มแบบ Brownian Motion เพื่อตรวจจับจังหวะกราฟหลุดจากความสุ่ม",
+    "pairsWith": ["TR", "LRC", "TCM"],
+    "playstyle": "Quant / Chaos Filtering — ใช้แยกช่วงกราฟสุ่มมั่วออกจากช่วงที่กราฟเริ่มมีทิศทางชัดเจน",
+    "scriptFile": "rsx2-scripts/QNT_v1b1.txt"
+  }
+]

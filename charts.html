@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Charts | NAJ - WoA</title>
+    <title>WoA Charts | NAJ Hub</title>
     <link rel="icon" type="image/png" href="web-data/picture/Logoicon1.png">
     <script>
         if (localStorage.getItem("app_theme") === "dark") {
@@ -21,7 +21,7 @@
             <div class="topbar-left">
                 <a href="index.html" class="logo">
                     <img src="web-data/picture/Logoicon1.png" alt="Logo">
-                    <span id="logoText" class="logo-text">NAJ - WoA Charts</span>
+                    <span id="logoText" class="logo-text">NAJ Hub</span>
                 </a>
             </div>
 
@@ -36,7 +36,7 @@
                     <input
                         type="text"
                         id="topbarSearchInput"
-                        placeholder="Search airports, pages, settings..."
+                        placeholder="Search games, charts, RSX2 tools..."
                         autocomplete="off"
                         aria-label="Search site"
                         aria-expanded="false"
@@ -62,9 +62,11 @@
 
         <div class="menu-card">
             <h2>Menu</h2>
-            <button onclick="navigateTo('index.html')" style="--menu-index: 0;">WoA Charts</button>
-            <button onclick="navigateTo('credits.html')" style="--menu-index: 1;">Credits</button>
-            <button onclick="navigateTo('settings.html')" class="settings-btn" title="Settings" aria-label="Settings" style="--menu-index: 2;">
+            <button onclick="navigateTo('index.html')" style="--menu-index: 0;">Home</button>
+            <button onclick="navigateTo('charts.html')" style="--menu-index: 1;">WoA Charts</button>
+            <button onclick="navigateTo('rsx2.html')" style="--menu-index: 2;">RSX2 Tools</button>
+            <button onclick="navigateTo('credits.html')" style="--menu-index: 3;">Credits</button>
+            <button onclick="navigateTo('settings.html')" class="settings-btn" title="Settings" aria-label="Settings" style="--menu-index: 4;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -80,7 +82,7 @@
         <div class="charts-wrapper">
             <section class="charts-intro-banner reveal-section">
                 <div class="intro-text">
-                    <h1>Airport Charts Directory</h1>
+                    <h1>WoA Airport Charts Directory</h1>
                     <p>
                         Select an airport from the list below to open its dedicated Airport Chart viewer with detailed zoom controls,
                         or search by IATA code (e.g., <strong>BKK</strong>, <strong>LHR</strong>, <strong>NGO</strong>), airport name, or city using the search bar above.
@@ -109,15 +111,16 @@
                     <img src="web-data/picture/Logoicon1.png" alt="Logo">
                     <span>NAJ</span>
                 </a>
-                <p class="footer-desc">WoA charts hub. You can find the latest charts and updates here.</p>
+                <p class="footer-desc">Multi-game utility &amp; reference hub for WoA and RSX2.</p>
             </div>
 
             <div class="footer-links-group">
                 <div class="footer-col">
-                    <h4>Quick Links</h4>
+                    <h4>Games &amp; Pages</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="charts.html">Charts</a></li>
+                        <li><a href="index.html">Home Hub</a></li>
+                        <li><a href="charts.html">WoA Charts</a></li>
+                        <li><a href="rsx2.html">RSX2 Tools</a></li>
                         <li><a href="credits.html">Credits</a></li>
                         <li><a href="settings.html">Settings</a></li>
                     </ul>
@@ -145,7 +148,6 @@
     <script src="search.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", async () => {
-            // ซิงค์ธีมและแอนิเมชันจากหน้า Settings
             const isDark = (localStorage.getItem("app_theme") || "light") === "dark";
             const isAnim = localStorage.getItem("setting_enableAnimation") !== "false";
             document.documentElement.classList.toggle("dark-mode", isDark);
@@ -159,14 +161,12 @@
             const resetSearchStateBtn = document.getElementById("resetSearchStateBtn");
             const introBanner = document.querySelector(".charts-intro-banner");
 
-            // เปิดตัว Banner ด้านบนอย่างนุ่มนวลหลังโหลดหน้าเล็กน้อย
             requestAnimationFrame(() => {
                 setTimeout(() => {
                     if (introBanner) introBanner.classList.add("is-revealed");
                 }, 90);
             });
 
-            // แปลงข้อมูลสนามบินให้รองรับทั้ง "file" เดี่ยว และ "charts" หลายแบบ
             function normalizeAirportCharts(airport) {
                 if (Array.isArray(airport.charts) && airport.charts.length > 0) {
                     return airport.charts
@@ -185,7 +185,6 @@
                 return [];
             }
 
-            // ปิด Card Dropdown ทั้งหมดบนหน้า Directory
             function closeAllCardDropdowns(exceptItem = null) {
                 document.querySelectorAll(".chart-list-item.is-dropdown-open").forEach((card) => {
                     if (card !== exceptItem) {
@@ -208,7 +207,6 @@
                 }
             });
 
-            // ย่อภาพ Thumbnail ลง Canvas ขนาดเล็ก (168x112) แล้วคืน RAM/GPU ทันที
             function attachThumbnailDownscaler(thumbBox, img) {
                 const downscale = () => {
                     if (!img.naturalWidth || !img.naturalHeight) return;
@@ -243,7 +241,6 @@
                 }
             }
 
-            // โหลดข้อมูลสนามบินจาก charts-data.json
             let chartsData = [];
             try {
                 const response = await fetch("charts-data.json");
@@ -260,7 +257,6 @@
                 return;
             }
 
-            // สร้างรายการสนามบินทั้งหมดจาก JSON พร้อม Staggered Delay
             const chartRecords = chartsData.map((airport, idx) => {
                 const iata = (airport.iata || "").trim().toUpperCase();
                 const name = (airport.name || "").trim();
@@ -442,7 +438,6 @@
                 };
             });
 
-            // กระตุ้น Staggered Entrance Animation หลังจาก DOM วาดเสร็จ
             requestAnimationFrame(() => {
                 setTimeout(() => {
                     chartRecords.forEach((rec) => rec.element.classList.add("is-revealed"));
@@ -452,7 +447,6 @@
             const totalCharts = chartRecords.length;
             chartsCountBadge.textContent = `${totalCharts} Airports`;
 
-            // ตัวช่วยไฮไลท์และให้คะแนนจาก search.js
             const highlightText = (text, query) => {
                 if (window.NAJSearch && typeof window.NAJSearch.buildHighlightedFragment === "function") {
                     return window.NAJSearch.buildHighlightedFragment(text, query);
@@ -476,7 +470,6 @@
                 return `${record.iata} ${record.name} ${record.location} ${record.subNames}`.toLowerCase().includes(q) ? 1 : 0;
             };
 
-            // กรองรายการการ์ดสนามบินบนหน้าตามคำค้นหาใน Topbar
             function filterChartsList(filterText = "") {
                 const query = filterText.trim();
                 let visibleIndex = 0;
@@ -523,7 +516,6 @@
                 }
             }
 
-            // เชื่อม Event การพิมพ์และปุ่ม Clear / Reset เข้ากับ search.js
             if (window.NAJSearch && typeof window.NAJSearch.onSearch === "function") {
                 window.NAJSearch.onSearch((query) => {
                     filterChartsList(query);

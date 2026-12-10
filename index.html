@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | NAJ - WoA</title>
+    <title>Home | NAJ Hub</title>
     <link rel="icon" type="image/png" href="web-data/picture/Logoicon1.png">
     <script>
         if (localStorage.getItem("app_theme") === "dark") {
@@ -13,292 +13,439 @@
     <link rel="stylesheet" href="style.css">
     <style>
         /* ==========================================
-           HOME PAGE — BORDERLESS FULL-BLEED PREVIEW
+           ENHANCED HOME HUB STYLES
            ========================================== */
-        .home-banner-actions {
+        .hub-hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            padding: 32px 30px;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
-            gap: 12px;
-            margin-top: 16px;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
         }
 
-        .home-banner-actions .primary-btn {
+        .hub-hero::before {
+            content: "";
+            position: absolute;
+            top: -70px;
+            right: -60px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0) 70%);
+            pointer-events: none;
+        }
+
+        html.dark-mode .hub-hero,
+        body.dark-mode .hub-hero {
+            background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+            border-color: rgba(148, 163, 184, 0.16);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        html.dark-mode .hub-hero::before,
+        body.dark-mode .hub-hero::before {
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 70%);
+        }
+
+        .hub-hero-content {
+            max-width: 620px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hub-eyebrow {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            letter-spacing: 0.01em;
+            gap: 7px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #2563eb;
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            margin-bottom: 12px;
         }
 
-        /* พื้นที่แสดงภาพแบบโดดๆ ไม่มีเส้นกรอบล้อมรอบ */
-        .preview-stage {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
+        html.dark-mode .hub-eyebrow,
+        body.dark-mode .hub-eyebrow {
+            color: #60a5fa;
+            background: rgba(96, 165, 250, 0.12);
+            border-color: rgba(96, 165, 250, 0.25);
         }
 
-        .chart-carousel-box {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 24px;
-            overflow: hidden;
-            border: none;
-            background: #0f172a;
-            box-shadow: 0 20px 46px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.08);
-            user-select: none;
-            transform: translateZ(0);
+        .hub-eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
         }
 
-        .dark-mode .chart-carousel-box {
-            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48), 0 6px 18px rgba(0, 0, 0, 0.3);
+        .hub-hero-content h1 {
+            font-size: clamp(1.65rem, 3vw, 2.15rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0 0 10px;
+            letter-spacing: -0.02em;
         }
 
-        .chart-carousel-track {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.48s cubic-bezier(0.25, 1, 0.5, 1);
+        .hub-hero-content p {
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: #475569;
+            margin: 0 0 18px;
         }
 
-        .no-animations .chart-carousel-track {
-            transition: none;
+        html.dark-mode .hub-hero-content p,
+        body.dark-mode .hub-hero-content p {
+            color: #94a3b8;
         }
 
-        .chart-carousel-slide {
-            min-width: 100%;
-            height: 100%;
-            padding: 0;
-            margin: 0;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .chart-carousel-slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-            pointer-events: none;
-            transition: transform 0.5s ease;
-        }
-
-        .chart-carousel-box:hover .chart-carousel-slide img {
-            transform: scale(1.015);
-        }
-
-        .no-animations .chart-carousel-slide img {
-            transition: none;
-        }
-
-        /* ไล่เฉดมืดบางๆ เฉพาะขอบล่างของภาพเพื่อให้ข้อความและปุ่มอ่านง่ายโดยไม่มีกรอบ */
-        .preview-overlay-bar {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            padding: 44px 24px 20px;
-            background: linear-gradient(to top, rgba(9, 13, 24, 0.84) 0%, rgba(9, 13, 24, 0.45) 55%, rgba(9, 13, 24, 0) 100%);
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 16px;
-            flex-wrap: wrap;
-            z-index: 4;
-            pointer-events: none;
-        }
-
-        .preview-overlay-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            color: #ffffff;
-        }
-
-        .preview-overlay-title-row {
+        .hub-hero-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
             flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .preview-overlay-iata {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.82rem;
+        .hub-search-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(100, 116, 139, 0.28);
+            background: #ffffff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .hub-search-trigger:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+        }
+
+        html.dark-mode .hub-search-trigger,
+        body.dark-mode .hub-search-trigger {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-color: rgba(148, 163, 184, 0.22);
+        }
+
+        html.dark-mode .hub-search-trigger:hover,
+        body.dark-mode .hub-search-trigger:hover {
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        .hub-kbd {
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-family: monospace;
+            background: rgba(148, 163, 184, 0.18);
+            color: inherit;
+        }
+
+        /* กล่องสถิติด้านขวาของ Hero */
+        .hub-stats-panel {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(86px, 1fr));
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hub-stat-box {
+            padding: 14px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            text-align: center;
+            backdrop-filter: blur(6px);
+        }
+
+        html.dark-mode .hub-stat-box,
+        body.dark-mode .hub-stat-box {
+            background: rgba(30, 41, 59, 0.65);
+            border-color: rgba(148, 163, 184, 0.14);
+        }
+
+        .hub-stat-num {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        html.dark-mode .hub-stat-num,
+        body.dark-mode .hub-stat-num {
+            color: #f8fafc;
+        }
+
+        .hub-stat-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            margin-top: 3px;
+        }
+
+        /* ==========================================
+           UPGRADED GAME CARDS
+           ========================================== */
+        .hub-section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 6px 0 12px;
+        }
+
+        .hub-section-heading h2 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .hub-section-sub {
+            font-size: 12.5px;
+            color: #64748b;
+        }
+
+        .hub-game-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+
+        .hub-game-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .hub-game-card.card-woa:hover {
+            border-color: rgba(14, 165, 233, 0.55);
+            box-shadow: 0 14px 28px rgba(14, 165, 233, 0.12);
+        }
+
+        .hub-game-card.card-rsx2:hover {
+            border-color: rgba(34, 197, 94, 0.55);
+            box-shadow: 0 14px 28px rgba(34, 197, 94, 0.12);
+        }
+
+        .hub-card-visual {
+            height: 74px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hub-card-visual.vis-woa {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+            color: #e0f2fe;
+        }
+
+        .hub-card-visual.vis-rsx2 {
+            background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+            color: #d1fae5;
+        }
+
+        .hub-card-visual-label {
+            font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.06em;
-            padding: 4px 10px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(10px);
-            color: #ffffff;
+            text-transform: uppercase;
+            opacity: 0.9;
         }
 
-        .preview-overlay-name {
-            margin: 0;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #ffffff;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        .hub-card-visual svg {
+            opacity: 0.85;
+            flex-shrink: 0;
         }
 
-        .preview-overlay-sub {
-            font-size: 0.84rem;
-            color: rgba(255, 255, 255, 0.82);
-        }
-
-        .preview-overlay-actions {
+        .hub-feature-tags {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            pointer-events: auto;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 16px;
         }
 
-        .preview-overlay-counter {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.8rem;
+        .hub-feature-tag {
+            font-size: 11px;
             font-weight: 600;
-            padding: 7px 12px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.55);
-            backdrop-filter: blur(10px);
-            color: rgba(255, 255, 255, 0.92);
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(100, 116, 139, 0.1);
+            color: #475569;
         }
 
-        .preview-overlay-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 8px 15px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.94);
-            color: #0f172a;
-            font-size: 0.84rem;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-            transition: transform 0.2s ease, background-color 0.2s ease;
+        html.dark-mode .hub-feature-tag,
+        body.dark-mode .hub-feature-tag {
+            background: rgba(148, 163, 184, 0.12);
+            color: #cbd5e1;
         }
 
-        .preview-overlay-btn:hover {
-            background: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        /* ปุ่มเลื่อนซ้าย-ขวาแบบไร้เส้นกรอบ */
-        .carousel-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(15, 23, 42, 0.48);
-            backdrop-filter: blur(10px);
-            color: #ffffff;
+        /* ==========================================
+           QUICK LAUNCH / FEATURED ITEMS GRID
+           ========================================== */
+        .hub-quick-grid {
             display: grid;
-            place-items: center;
-            cursor: pointer;
-            z-index: 5;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
-            transition: transform 0.2s ease, background-color 0.2s ease;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 16px;
+            margin-top: 6px;
         }
 
-        .carousel-nav-btn:hover {
-            background: rgba(15, 23, 42, 0.78);
-            transform: translateY(-50%) scale(1.06);
+        .hub-quick-panel {
+            border-radius: 14px;
+            padding: 18px;
+            background: #ffffff;
+            border: 1px solid rgba(148, 163, 184, 0.24);
         }
 
-        .carousel-nav-btn.prev {
-            left: 16px;
+        html.dark-mode .hub-quick-panel,
+        body.dark-mode .hub-quick-panel {
+            background: #111827;
+            border-color: rgba(148, 163, 184, 0.15);
         }
 
-        .carousel-nav-btn.next {
-            right: 16px;
-        }
-
-        /* เส้น Progress บางๆ ติดขอบล่างสุดของรูป */
-        .carousel-progress {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 3px;
-            background: rgba(255, 255, 255, 0.16);
-            z-index: 6;
-        }
-
-        .carousel-progress-fill {
-            height: 100%;
-            width: 0%;
-            background: #60a5fa;
-            transition: width 0.1s linear;
-        }
-
-        /* จุดบอกตำแหน่งสไลด์แบบมินิมอลด้านล่างภาพ */
-        .carousel-controls-row {
+        .hub-quick-header {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            padding: 0 6px;
+            margin-bottom: 12px;
         }
 
-        .carousel-dots {
+        .hub-quick-header h3 {
+            font-size: 14.5px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .hub-quick-more {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        html.dark-mode .hub-quick-more,
+        body.dark-mode .hub-quick-more {
+            color: #60a5fa;
+        }
+
+        .hub-quick-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .hub-quick-item {
             display: flex;
             align-items: center;
-            gap: 7px;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            text-decoration: none;
+            background: rgba(241, 245, 249, 0.75);
+            border: 1px solid transparent;
+            color: inherit;
+            transition: all 0.18s ease;
         }
 
-        .carousel-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            border: none;
-            padding: 0;
-            background: rgba(148, 163, 184, 0.45);
-            cursor: pointer;
-            transition: width 0.25s ease, background-color 0.25s ease;
+        .hub-quick-item:hover {
+            background: #ffffff;
+            border-color: rgba(37, 99, 235, 0.35);
+            transform: translateX(3px);
         }
 
-        .carousel-dot.active {
-            width: 28px;
-            background: #2563eb;
+        html.dark-mode .hub-quick-item,
+        body.dark-mode .hub-quick-item {
+            background: rgba(30, 41, 59, 0.65);
         }
 
-        .dark-mode .carousel-dot.active {
-            background: #60a5fa;
+        html.dark-mode .hub-quick-item:hover,
+        body.dark-mode .hub-quick-item:hover {
+            background: #1e293b;
+            border-color: rgba(96, 165, 250, 0.4);
         }
 
-        .preview-caption-hint {
-            font-size: 0.8rem;
-            opacity: 0.65;
+        .hub-quick-item-main {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .hub-quick-code {
+            font-family: monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: rgba(37, 99, 235, 0.12);
+            color: #2563eb;
+            flex-shrink: 0;
+        }
+
+        html.dark-mode .hub-quick-code,
+        body.dark-mode .hub-quick-code {
+            background: rgba(96, 165, 250, 0.16);
+            color: #93c5fd;
+        }
+
+        .hub-quick-code.is-rsx2 {
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+        }
+
+        html.dark-mode .hub-quick-code.is-rsx2,
+        body.dark-mode .hub-quick-code.is-rsx2 {
+            background: rgba(52, 211, 153, 0.16);
+            color: #6ee7b7;
+        }
+
+        .hub-quick-name {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hub-quick-arrow {
+            font-size: 12px;
+            color: #94a3b8;
+            flex-shrink: 0;
         }
 
         @media (max-width: 640px) {
-            .chart-carousel-box {
-                aspect-ratio: 4 / 3;
-                border-radius: 18px;
+            .hub-hero {
+                padding: 22px 18px;
             }
-            .preview-overlay-bar {
-                padding: 36px 16px 16px;
-            }
-            .preview-overlay-name {
-                font-size: 1.02rem;
-            }
-            .carousel-nav-btn {
-                width: 36px;
-                height: 36px;
-            }
-            .carousel-nav-btn.prev {
-                left: 10px;
-            }
-            .carousel-nav-btn.next {
-                right: 10px;
+            .hub-stats-panel {
+                width: 100%;
             }
         }
     </style>
@@ -312,7 +459,7 @@
             <div class="topbar-left">
                 <a href="index.html" class="logo">
                     <img src="web-data/picture/Logoicon1.png" alt="Logo">
-                    <span id="logoText" class="logo-text">NAJ - WoA Charts</span>
+                    <span id="logoText" class="logo-text">NAJ Hub</span>
                 </a>
             </div>
 
@@ -327,15 +474,13 @@
                     <input
                         type="text"
                         id="topbarSearchInput"
-                        placeholder="Search airports, pages, settings..."
+                        placeholder="Search games, charts, RSX2 tools..."
                         autocomplete="off"
                         aria-label="Search site"
                         aria-expanded="false"
                         aria-controls="searchDropdown"
                     >
                     <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Clear search" aria-label="Clear search">&times;</button>
-
-                    <!-- Dropdown แสดงผลลัพธ์การค้นหา (จัดการโดย search.js) -->
                     <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Search suggestions"></div>
                 </div>
             </div>
@@ -353,9 +498,11 @@
 
         <div class="menu-card">
             <h2>Menu</h2>
+            <button onclick="navigateTo('index.html')" style="--menu-index: 0;">Home</button>
             <button onclick="navigateTo('charts.html')" style="--menu-index: 1;">WoA Charts</button>
-            <button onclick="navigateTo('credits.html')" style="--menu-index: 2;">Credits</button>
-            <button onclick="navigateTo('settings.html')" class="settings-btn" title="Settings" aria-label="Settings" style="--menu-index: 3;">
+            <button onclick="navigateTo('rsx2.html')" style="--menu-index: 2;">RSX2 Tools</button>
+            <button onclick="navigateTo('credits.html')" style="--menu-index: 3;">Credits</button>
+            <button onclick="navigateTo('settings.html')" class="settings-btn" title="Settings" aria-label="Settings" style="--menu-index: 4;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -365,80 +512,170 @@
     </header>
 
     <!-- ==========================================
-         MAIN CONTENT (INTRO BANNER + BORDERLESS IMAGE PREVIEW)
+         MAIN CONTENT (MULTI-GAME HUB DIRECTORY)
          ========================================== -->
     <main class="NAJ-container">
         <div class="charts-wrapper">
-            <!-- Banner หัวข้อหลัก -->
-            <section class="charts-intro-banner reveal-section" style="--stagger-delay: 0ms;">
-                <div class="intro-text">
-                    <h1>NAJ - WoA Charts</h1>
+            <!-- Hero Section -->
+            <section class="hub-hero reveal-section">
+                <div class="hub-hero-content">
+                    <div class="hub-eyebrow">
+                        <span class="hub-eyebrow-dot"></span>
+                        <span>Multi-Game Utility &amp; Reference Hub</span>
+                    </div>
+                    <h1>NAJ Gaming Utility Hub</h1>
                     <p>
-                        Standardized airport ground charts, taxiway layouts, and stand reference diagrams for World of Airports.
-                        Open the full directory or search directly by IATA code (e.g., <strong>BKK</strong>, <strong>INN</strong>, <strong>PRG</strong>) above.
+                        ศูนย์รวมแผนผังสนามบิน สคริปต์อินดิเคเตอร์ และเครื่องมือช่วยเล่นสำหรับเกมโปรดของคุณ
+                        เลือกหมวดหมู่ด้านล่างเพื่อเริ่มต้นใช้งาน หรือค้นหาได้ทันทีจากทุกหน้า
                     </p>
-                    <div class="home-banner-actions">
-                        <a href="charts.html" class="primary-btn">
-                            <span>Open Charts Directory</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
+                    <div class="hub-hero-actions">
+                        <button type="button" id="heroQuickSearchBtn" class="hub-search-trigger">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                             </svg>
-                        </a>
+                            <span>Quick Search...</span>
+                            <kbd class="hub-kbd">/</kbd>
+                        </button>
                     </div>
                 </div>
-                <div class="charts-count-badge" id="homeChartsCountBadge">5 Charts</div>
+
+                <div class="hub-stats-panel" aria-label="Hub Statistics">
+                    <div class="hub-stat-box">
+                        <span class="hub-stat-num">2</span>
+                        <span class="hub-stat-label">Games</span>
+                    </div>
+                    <div class="hub-stat-box">
+                        <span class="hub-stat-num" id="statWoaNum">-</span>
+                        <span class="hub-stat-label">Airports</span>
+                    </div>
+                    <div class="hub-stat-box">
+                        <span class="hub-stat-num" id="statRsx2Num">-</span>
+                        <span class="hub-stat-label">RSX2 Tools</span>
+                    </div>
+                </div>
             </section>
 
-            <!-- ภาพ Preview โดดๆ เต็มกรอบโค้งมน ไม่มีเส้นกรอบ -->
-            <section class="preview-stage reveal-section" style="--stagger-delay: 85ms;" aria-label="Airport Chart Preview">
-                <div class="chart-carousel-box" id="chartCarouselBox">
-                    <button type="button" class="carousel-nav-btn prev" id="chartPrevBtn" aria-label="Previous chart">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="15 18 9 12 15 6"></polyline>
-                        </svg>
-                    </button>
-
-                    <div class="chart-carousel-track" id="chartCarouselTrack"></div>
-
-                    <button type="button" class="carousel-nav-btn next" id="chartNextBtn" aria-label="Next chart">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </button>
-
-                    <!-- ข้อมูลสนามบินซ้อนบนขอบล่างภาพ -->
-                    <div class="preview-overlay-bar">
-                        <div class="preview-overlay-info">
-                            <div class="preview-overlay-title-row">
-                                <span class="preview-overlay-iata" id="carouselIataBadge">INN</span>
-                                <h2 class="preview-overlay-name" id="carouselAirportName">Innsbruck Airport</h2>
-                            </div>
-                            <span class="preview-overlay-sub" id="carouselAirportSub">Innsbruck, Austria • RWY 08 / 26</span>
-                        </div>
-
-                        <div class="preview-overlay-actions">
-                            <span class="preview-overlay-counter" id="carouselCounterPill">01 / 05</span>
-                            <a href="viewer.html?iata=INN" id="carouselViewerLink" class="preview-overlay-btn">
-                                <span>Inspect Chart</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <polyline points="9 21 3 21 3 15"></polyline>
-                                    <line x1="21" y1="3" x2="14" y2="10"></line>
-                                    <line x1="3" y1="21" x2="10" y2="14"></line>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="carousel-progress">
-                        <div class="carousel-progress-fill" id="carouselProgressFill"></div>
-                    </div>
+            <!-- ส่วนเลือกเกมหลัก -->
+            <div class="reveal-section">
+                <div class="hub-section-heading">
+                    <h2>Game Directories</h2>
+                    <span class="hub-section-sub">เลือกเกมที่ต้องการเปิดเครื่องมือ</span>
                 </div>
 
-                <div class="carousel-controls-row">
-                    <div class="carousel-dots" id="carouselDots"></div>
-                    <span class="preview-caption-hint">Click image to open full zoom viewer</span>
+                <section class="hub-games-grid" aria-label="Supported Games">
+                    <!-- Game 1: World of Airports -->
+                    <a href="charts.html" class="hub-game-card card-woa">
+                        <div class="hub-card-visual vis-woa">
+                            <div>
+                                <div class="hub-card-visual-label">Aviation Ground Charts</div>
+                                <div style="font-size: 13px; font-weight: 700; margin-top: 2px;">Runways · Taxiways · Stands</div>
+                            </div>
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" stroke-opacity="0.45"></circle>
+                                <circle cx="12" cy="12" r="4" stroke-opacity="0.7"></circle>
+                                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                                <path d="M16.2 7.8L12 12"></path>
+                            </svg>
+                        </div>
+
+                        <div class="hub-game-top">
+                            <span class="hub-game-badge is-woa">WOA</span>
+                            <span class="hub-game-stat" id="hubWoaCount">Airport Charts</span>
+                        </div>
+                        <h2 class="hub-game-title">World of Airports</h2>
+                        <p class="hub-game-desc">
+                            รวมแผนผังสนามบิน เส้นทาง Taxiway และจุดจอดเครื่องบิน (Stand Reference) พร้อมระบบซูมและหมุนภาพความละเอียดสูง
+                        </p>
+                        <div class="hub-feature-tags">
+                            <span class="hub-feature-tag">HD Ground Maps</span>
+                            <span class="hub-feature-tag">Zoom &amp; Rotate</span>
+                            <span class="hub-feature-tag">ICAO Search</span>
+                        </div>
+                        <div class="hub-game-footer">
+                            <span class="zoom-pill">
+                                <span>Open WoA Charts</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Game 2: RSX2 -->
+                    <a href="rsx2.html" class="hub-game-card card-rsx2">
+                        <div class="hub-card-visual vis-rsx2">
+                            <div>
+                                <div class="hub-card-visual-label">Custom Trading Indicators</div>
+                                <div style="font-size: 13px; font-weight: 700; margin-top: 2px;">Overlays · Sub-Panes · Signals</div>
+                            </div>
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 3v18h18" stroke-opacity="0.5"></path>
+                                <rect x="6" y="10" width="2.5" height="6" rx="0.5" fill="currentColor" fill-opacity="0.35"></rect>
+                                <line x1="7.25" y1="7" x2="7.25" y2="18"></line>
+                                <rect x="11.5" y="6" width="2.5" height="7" rx="0.5" fill="currentColor" fill-opacity="0.35"></rect>
+                                <line x1="12.75" y1="4" x2="12.75" y2="15"></line>
+                                <rect x="17" y="8" width="2.5" height="8" rx="0.5" fill="currentColor" fill-opacity="0.35"></rect>
+                                <line x1="18.25" y1="5" x2="18.25" y2="18"></line>
+                            </svg>
+                        </div>
+
+                        <div class="hub-game-top">
+                            <span class="hub-game-badge is-rsx2">RSX2</span>
+                            <span class="hub-game-stat" id="hubRsx2Count">Trading Scripts</span>
+                        </div>
+                        <h2 class="hub-game-title">RSX2 Trading Hub</h2>
+                        <p class="hub-game-desc">
+                            คลังสคริปต์และอินดิเคเตอร์ช่วยเทรด แยกหมวดหมู่ระหว่างตัวแสดงผลบนกราฟหลัก (Main Chart) และตัวช่วยหน้าต่างรอง (Sub-Chart)
+                        </p>
+                        <div class="hub-feature-tags">
+                            <span class="hub-feature-tag">Live Chart Preview</span>
+                            <span class="hub-feature-tag">1-Click Copy</span>
+                            <span class="hub-feature-tag">Syntax Highlight</span>
+                        </div>
+                        <div class="hub-game-footer">
+                            <span class="zoom-pill">
+                                <span>Open RSX2 Tools</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+                </section>
+            </div>
+
+            <!-- ทางลัดเข้าดูข้อมูลด่วน (Quick Jump) -->
+            <section class="reveal-section" aria-label="Quick Access">
+                <div class="hub-section-heading">
+                    <h2>Quick Launch</h2>
+                    <span class="hub-section-sub">ทางลัดเข้าสู่สนามบินและสคริปต์ยอดนิยม</span>
+                </div>
+
+                <div class="hub-quick-grid">
+                    <!-- Quick WoA -->
+                    <div class="hub-quick-panel">
+                        <div class="hub-quick-header">
+                            <h3>Featured Airport Charts</h3>
+                            <a href="charts.html" class="hub-quick-more">View all &rarr;</a>
+                        </div>
+                        <div class="hub-quick-list" id="quickWoaList">
+                            <div class="hub-quick-item"><span class="hub-quick-name" style="opacity:0.6;">Loading airports...</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Quick RSX2 -->
+                    <div class="hub-quick-panel">
+                        <div class="hub-quick-header">
+                            <h3>Featured RSX2 Scripts</h3>
+                            <a href="rsx2.html" class="hub-quick-more">View all &rarr;</a>
+                        </div>
+                        <div class="hub-quick-list" id="quickRsx2List">
+                            <div class="hub-quick-item"><span class="hub-quick-name" style="opacity:0.6;">Loading scripts...</span></div>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -454,15 +691,16 @@
                     <img src="web-data/picture/Logoicon1.png" alt="Logo">
                     <span>NAJ</span>
                 </a>
-                <p class="footer-desc">WoA charts hub. You can find the latest charts and updates here.</p>
+                <p class="footer-desc">Multi-game utility &amp; reference hub for WoA and RSX2.</p>
             </div>
 
             <div class="footer-links-group">
                 <div class="footer-col">
-                    <h4>Quick Links</h4>
+                    <h4>Games &amp; Pages</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="charts.html">Charts</a></li>
+                        <li><a href="index.html">Home Hub</a></li>
+                        <li><a href="charts.html">WoA Charts</a></li>
+                        <li><a href="rsx2.html">RSX2 Tools</a></li>
                         <li><a href="credits.html">Credits</a></li>
                         <li><a href="settings.html">Settings</a></li>
                     </ul>
@@ -489,299 +727,89 @@
     <script src="context-menu.js"></script>
     <script src="search.js"></script>
     <script>
-        // ข้อมูลสนามบินตัวอย่าง (ใช้เป็น Fallback เมื่อเปิดไฟล์โดยไม่ได้รันผ่าน Web Server)
-        const defaultFeaturedCharts = [
-            {
-                iata: "INN",
-                name: "Innsbruck Airport",
-                location: "Innsbruck, Austria",
-                rwy: "RWY 08 / 26",
-                file: "https://res.cloudinary.com/r7rd0eyy/image/upload/v1795116016/INN.png"
-            },
-            {
-                iata: "BRI",
-                name: "Bari Karol Wojtyła Airport",
-                location: "Bari, Italy",
-                rwy: "RWY 07 / 25",
-                file: "https://res.cloudinary.com/r7rd0eyy/image/upload/v1795116016/BRI.png"
-            },
-            {
-                iata: "PRG",
-                name: "Václav Havel Airport Prague",
-                location: "Prague, Czech Republic",
-                rwy: "RWY 06/24 • 12/30",
-                file: "https://res.cloudinary.com/r7rd0eyy/image/upload/v1795116016/PRG.png"
-            },
-            {
-                iata: "IAD",
-                name: "Washington Dulles Intl",
-                location: "Dulles, Virginia, USA",
-                rwy: "RWY 01L/19R • 01C/19C • 01R/19L • 12/30",
-                file: "https://res.cloudinary.com/r7rd0eyy/image/upload/v1795116016/IAD.png"
-            },
-            {
-                iata: "BKK",
-                name: "Suvarnabhumi Airport",
-                location: "Bangkok, Thailand",
-                rwy: "RWY 01L/19R • 01R/19L • 02R/20L",
-                file: "https://res.cloudinary.com/r7rd0eyy/image/upload/v1795116016/BKK.png"
-            }
-        ];
-
-        // ภาพจำลองเต็มกรอบ (ทำงานเฉพาะกรณีที่ยังไม่พบไฟล์รูปจริงตาม path)
-        function buildFallbackSvg(chart) {
-            const svg = `
-                <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
-                    <rect width="1280" height="720" fill="#1e293b"/>
-                    <g stroke="#334155" stroke-width="1">
-                        <line x1="0" y1="120" x2="1280" y2="120"/><line x1="0" y1="240" x2="1280" y2="240"/>
-                        <line x1="0" y1="360" x2="1280" y2="360"/><line x1="0" y1="480" x2="1280" y2="480"/>
-                        <line x1="0" y1="600" x2="1280" y2="600"/>
-                        <line x1="256" y1="0" x2="256" y2="720"/><line x1="512" y1="0" x2="512" y2="720"/>
-                        <line x1="768" y1="0" x2="768" y2="720"/><line x1="1024" y1="0" x2="1024" y2="720"/>
-                    </g>
-                    <rect x="240" y="340" width="800" height="28" rx="4" fill="#0f172a"/>
-                    <line x1="265" y1="354" x2="1015" y2="354" stroke="#f8fafc" stroke-width="3" stroke-dasharray="22 16"/>
-                    <path d="M 330 340 L 330 265 L 950 265 L 950 340" fill="none" stroke="#94a3b8" stroke-width="8"/>
-                    <rect x="470" y="185" width="340" height="54" rx="8" fill="#475569"/>
-                    <text x="640" y="218" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#f8fafc">TERMINAL &amp; APRON</text>
-                    <text x="640" y="455" text-anchor="middle" font-family="monospace" font-size="30" font-weight="bold" fill="#f8fafc">${chart.iata} — ${chart.name}</text>
-                    <text x="640" y="492" text-anchor="middle" font-family="monospace" font-size="16" fill="#94a3b8">${chart.rwy || "AERODROME DIAGRAM"}</text>
-                </svg>`;
-            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-        }
-
         document.addEventListener("DOMContentLoaded", async () => {
-            // 1. ซิงค์ธีมและแอนิเมชันจากหน้า Settings
             const isDark = (localStorage.getItem("app_theme") || "light") === "dark";
             const isAnim = localStorage.getItem("setting_enableAnimation") !== "false";
-
             document.documentElement.classList.toggle("dark-mode", isDark);
             document.body.classList.toggle("dark-mode", isDark);
             document.body.classList.toggle("no-animations", !isAnim);
 
-            const revealSections = document.querySelectorAll(".reveal-section");
-            requestAnimationFrame(() => {
-                setTimeout(() => {
-                    revealSections.forEach((sec) => sec.classList.add("is-revealed"));
-                }, 90);
+            document.querySelectorAll(".reveal-section").forEach((el, idx) => {
+                setTimeout(() => el.classList.add("is-revealed"), 85 + idx * 75);
             });
 
-            // 2. แปลงข้อมูลสนามบินให้รองรับทั้ง "file" เดี่ยว และ "charts" หลายแบบ
-            function normalizeAirportCharts(airport) {
-                if (Array.isArray(airport.charts) && airport.charts.length > 0) {
-                    return airport.charts
-                        .filter((c) => c && c.file)
-                        .map((c, idx) => ({
-                            name: (c.name || `Taxi Layout ${idx + 1}`).trim(),
-                            file: String(c.file).trim()
-                        }));
-                }
-                if (airport.file) {
-                    return [{
-                        name: (airport.chartName || "Airport Chart").trim(),
-                        file: String(airport.file).trim()
-                    }];
-                }
-                return [];
+            // ปุ่มเปิดช่องค้นหาด่วนบน Hero
+            const heroQuickSearchBtn = document.getElementById("heroQuickSearchBtn");
+            const topbarSearchInput = document.getElementById("topbarSearchInput");
+            if (heroQuickSearchBtn && topbarSearchInput) {
+                heroQuickSearchBtn.addEventListener("click", () => {
+                    topbarSearchInput.focus();
+                });
             }
 
-            // โหลดข้อมูลจาก charts-data.json หากมีในโปรเจกต์
-            let allAirports = [];
-            let loadedFromJson = false;
+            // ดึงข้อมูล WoA Charts มาแสดงสถิติ + Quick Launch
+            const quickWoaList = document.getElementById("quickWoaList");
             try {
-                const res = await fetch("charts-data.json");
-                if (res.ok) {
-                    const parsed = await res.json();
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        allAirports = parsed.map((a) => ({
-                            iata: (a.iata || "").trim().toUpperCase(),
-                            name: (a.name || "").trim(),
-                            location: (a.location || "").trim(),
-                            rwy: a.rwy || "",
-                            charts: normalizeAirportCharts(a)
-                        }));
-                        loadedFromJson = true;
+                const woaRes = await fetch("charts-data.json");
+                if (woaRes.ok) {
+                    const woaData = await woaRes.json();
+                    if (Array.isArray(woaData)) {
+                        document.getElementById("hubWoaCount").textContent = `${woaData.length} Airports`;
+                        document.getElementById("statWoaNum").textContent = woaData.length;
+
+                        quickWoaList.innerHTML = "";
+                        woaData.slice(0, 3).forEach((item) => {
+                            const code = (item.icao || item.code || "ICAO").toUpperCase();
+                            const name = item.name || item.airport || code;
+                            const a = document.createElement("a");
+                            a.href = `charts.html?airport=${encodeURIComponent(code)}`;
+                            a.className = "hub-quick-item";
+                            a.innerHTML = `
+                                <div class="hub-quick-item-main">
+                                    <span class="hub-quick-code">${code}</span>
+                                    <span class="hub-quick-name">${name}</span>
+                                </div>
+                                <span class="hub-quick-arrow">&rarr;</span>
+                            `;
+                            quickWoaList.appendChild(a);
+                        });
                     }
                 }
             } catch (_) {
-                // ใช้ข้อมูลสำรองด้านล่างเมื่อเปิดไฟล์แบบ Local
+                quickWoaList.innerHTML = `<a href="charts.html" class="hub-quick-item"><span class="hub-quick-name">Browse all WoA Charts</span><span class="hub-quick-arrow">&rarr;</span></a>`;
             }
 
-            if (!loadedFromJson) {
-                allAirports = defaultFeaturedCharts.map((a) => ({
-                    iata: a.iata,
-                    name: a.name,
-                    location: a.location,
-                    rwy: a.rwy,
-                    charts: [{ name: "Airport Chart", file: a.file }]
-                }));
-            }
+            // ดึงข้อมูล RSX2 Tools มาแสดงสถิติ + Quick Launch
+            const quickRsx2List = document.getElementById("quickRsx2List");
+            try {
+                const rsxRes = await fetch("rsx2-data.json");
+                if (rsxRes.ok) {
+                    const rsxData = await rsxRes.json();
+                    if (Array.isArray(rsxData)) {
+                        document.getElementById("hubRsx2Count").textContent = `${rsxData.length} Tools`;
+                        document.getElementById("statRsx2Num").textContent = rsxData.length;
 
-            const countBadge = document.getElementById("homeChartsCountBadge");
-            if (countBadge) {
-                countBadge.textContent = loadedFromJson
-                    ? `${allAirports.length} Airports`
-                    : `${allAirports.length} Charts`;
-            }
-
-            // ==========================================
-            // 3. ระบบสไลด์ภาพเต็มกรอบโค้งมน (Borderless Full-Bleed Preview)
-            // ==========================================
-            const carouselSlidesData = allAirports.slice(0, 8).map((a) => ({
-                iata: a.iata,
-                name: a.name,
-                location: a.location,
-                rwy: a.rwy,
-                chartCount: a.charts.length,
-                image: a.charts[0] ? a.charts[0].file : `web-data/charts/${a.iata}.png`
-            }));
-
-            const carouselBox = document.getElementById("chartCarouselBox");
-            const track = document.getElementById("chartCarouselTrack");
-            const prevBtn = document.getElementById("chartPrevBtn");
-            const nextBtn = document.getElementById("chartNextBtn");
-            const dotsContainer = document.getElementById("carouselDots");
-            const progressFill = document.getElementById("carouselProgressFill");
-            const iataBadgeEl = document.getElementById("carouselIataBadge");
-            const airportNameEl = document.getElementById("carouselAirportName");
-            const airportSubEl = document.getElementById("carouselAirportSub");
-            const counterPillEl = document.getElementById("carouselCounterPill");
-            const viewerLinkEl = document.getElementById("carouselViewerLink");
-
-            const AUTO_SLIDE_MS = 4500;
-            let currentIndex = 0;
-            let isPaused = false;
-            let elapsed = 0;
-            let lastTime = null;
-
-            carouselSlidesData.forEach((chart, idx) => {
-                const slide = document.createElement("div");
-                slide.className = "chart-carousel-slide";
-                slide.title = `Open ${chart.iata} — ${chart.name}`;
-
-                const img = document.createElement("img");
-                img.src = chart.image;
-                img.alt = `${chart.iata} - ${chart.name}`;
-                img.onerror = () => {
-                    img.onerror = null;
-                    img.src = buildFallbackSvg(chart);
-                };
-
-                slide.addEventListener("click", (e) => {
-                    if (e.target.closest(".preview-overlay-actions")) return;
-                    const href = `viewer.html?iata=${encodeURIComponent(chart.iata)}`;
-                    if (typeof navigateTo === "function") {
-                        navigateTo(href);
-                    } else {
-                        window.location.href = href;
+                        quickRsx2List.innerHTML = "";
+                        rsxData.slice(0, 3).forEach((tool) => {
+                            const shortName = tool.shortName || "TOOL";
+                            const fullName = tool.fullName || shortName;
+                            const a = document.createElement("a");
+                            a.href = `rsx2.html?tool=${encodeURIComponent(shortName)}`;
+                            a.className = "hub-quick-item";
+                            a.innerHTML = `
+                                <div class="hub-quick-item-main">
+                                    <span class="hub-quick-code is-rsx2">${shortName}</span>
+                                    <span class="hub-quick-name">${fullName}</span>
+                                </div>
+                                <span class="hub-quick-arrow">&rarr;</span>
+                            `;
+                            quickRsx2List.appendChild(a);
+                        });
                     }
-                });
-
-                slide.appendChild(img);
-                track.appendChild(slide);
-
-                const dot = document.createElement("button");
-                dot.type = "button";
-                dot.className = "carousel-dot" + (idx === 0 ? " active" : "");
-                dot.setAttribute("aria-label", `Show ${chart.iata} chart`);
-                dot.addEventListener("click", () => goToSlide(idx));
-                dotsContainer.appendChild(dot);
-            });
-
-            const dots = Array.from(dotsContainer.querySelectorAll(".carousel-dot"));
-
-            function padTwo(num) {
-                return String(num).padStart(2, "0");
-            }
-
-            function updateCarousel() {
-                track.style.transform = `translateX(-${currentIndex * 100}%)`;
-                dots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentIndex));
-                const current = carouselSlidesData[currentIndex];
-                if (current) {
-                    iataBadgeEl.textContent = current.iata;
-                    airportNameEl.textContent = current.name;
-
-                    const subParts = [];
-                    if (current.location) subParts.push(current.location);
-                    if (current.rwy) subParts.push(current.rwy);
-                    if (current.chartCount > 1) subParts.push(`${current.chartCount} Taxi Layouts`);
-                    airportSubEl.textContent = subParts.join(" • ");
-
-                    counterPillEl.textContent = `${padTwo(currentIndex + 1)} / ${padTwo(carouselSlidesData.length)}`;
-                    viewerLinkEl.href = `viewer.html?iata=${encodeURIComponent(current.iata)}`;
                 }
+            } catch (_) {
+                quickRsx2List.innerHTML = `<a href="rsx2.html" class="hub-quick-item"><span class="hub-quick-name">Browse all RSX2 Tools</span><span class="hub-quick-arrow">&rarr;</span></a>`;
             }
-
-            function goToSlide(index) {
-                currentIndex = (index + carouselSlidesData.length) % carouselSlidesData.length;
-                elapsed = 0;
-                progressFill.style.width = "0%";
-                updateCarousel();
-            }
-
-            function nextSlide() {
-                goToSlide(currentIndex + 1);
-            }
-
-            function prevSlide() {
-                goToSlide(currentIndex - 1);
-            }
-
-            prevBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                prevSlide();
-            });
-            nextBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                nextSlide();
-            });
-
-            document.addEventListener("keydown", (e) => {
-                const activeEl = document.activeElement;
-                if (activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.isContentEditable)) return;
-                if (e.key === "ArrowLeft") prevSlide();
-                if (e.key === "ArrowRight") nextSlide();
-            });
-
-            carouselBox.addEventListener("mouseenter", () => { isPaused = true; });
-            carouselBox.addEventListener("mouseleave", () => {
-                isPaused = false;
-                lastTime = performance.now();
-            });
-
-            let touchStartX = 0;
-            carouselBox.addEventListener("touchstart", (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-                isPaused = true;
-            }, { passive: true });
-
-            carouselBox.addEventListener("touchend", (e) => {
-                const diff = touchStartX - e.changedTouches[0].screenX;
-                if (Math.abs(diff) > 40) {
-                    diff > 0 ? nextSlide() : prevSlide();
-                }
-                isPaused = false;
-                lastTime = performance.now();
-            }, { passive: true });
-
-            function tickAutoSlide(now) {
-                if (!lastTime) lastTime = now;
-                const dt = now - lastTime;
-                lastTime = now;
-
-                if (!isPaused && !document.hidden) {
-                    elapsed += dt;
-                    const pct = Math.min((elapsed / AUTO_SLIDE_MS) * 100, 100);
-                    progressFill.style.width = `${pct}%`;
-                    if (elapsed >= AUTO_SLIDE_MS) nextSlide();
-                }
-                requestAnimationFrame(tickAutoSlide);
-            }
-
-            updateCarousel();
-            requestAnimationFrame(tickAutoSlide);
         });
     </script>
 </body>

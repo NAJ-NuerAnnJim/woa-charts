@@ -2437,3 +2437,371 @@ body:not(.dark-mode) .viewer-hint-bar {
     border-top: 1px solid rgba(0, 0, 0, 0.08);
     color: #64748b;
 }
+
+/* ==========================================
+   MULTI-GAME HUB CARDS (index.html)
+   ========================================== */
+.hub-games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.hub-game-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), border-color 0.28s ease;
+}
+
+.hub-game-card:hover {
+    transform: translateY(-4px);
+    border-color: #2563eb;
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.12);
+}
+
+.hub-game-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.hub-game-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.hub-game-badge.is-woa {
+    background-color: rgba(37, 99, 235, 0.12);
+    color: #1d4ed8;
+}
+
+.hub-game-badge.is-rsx2 {
+    background-color: rgba(16, 185, 129, 0.14);
+    color: #047857;
+}
+
+.hub-game-stat {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.hub-game-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #111111;
+}
+
+.hub-game-desc {
+    margin: 0;
+    font-size: 14px;
+    color: #555555;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.hub-game-footer {
+    margin-top: 6px;
+}
+
+.hub-game-card:hover .zoom-pill {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+/* ==========================================
+   RSX2 TRADING TOOLS PAGE (rsx2.html)
+   ========================================== */
+.rsx2-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rsx2-tab-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background-color: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s var(--ease-smooth);
+}
+
+.rsx2-tab-btn:hover {
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+
+.rsx2-tab-btn.is-active {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.rsx2-category-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rsx2-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 4px 2px;
+}
+
+.rsx2-section-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #111111;
+}
+
+.rsx2-section-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.rsx2-tools-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rsx2-tool-card {
+    --stagger-delay: 0ms;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 22px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 0.45s var(--ease-smooth) var(--stagger-delay),
+        transform 0.45s var(--ease-smooth) var(--stagger-delay),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.rsx2-tool-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.rsx2-tool-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.rsx2-tool-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.rsx2-tool-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rsx2-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rsx2-short-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background-color: #1e293b;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.rsx2-cat-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.rsx2-cat-pill.is-main {
+    background-color: rgba(37, 99, 235, 0.12);
+    color: #1d4ed8;
+}
+
+.rsx2-cat-pill.is-sub {
+    background-color: rgba(139, 92, 246, 0.14);
+    color: #6d28d9;
+}
+
+.rsx2-full-name {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.rsx2-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(37, 99, 235, 0.25);
+    background-color: rgba(37, 99, 235, 0.08);
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rsx2-copy-btn:hover {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.rsx2-tool-desc {
+    margin: 0;
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+.rsx2-script-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background-color: #0f172a;
+}
+
+.rsx2-script-topbar {
+    padding: 6px 14px;
+    background-color: #1e293b;
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rsx2-script-box pre {
+    margin: 0;
+    padding: 14px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #e2e8f0;
+}
+
+/* Dark Mode Support for Hub & RSX2 */
+body.dark-mode .hub-game-card,
+body.dark-mode .rsx2-tool-card {
+    background-color: #1c1c21;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .hub-game-card:hover,
+body.dark-mode .rsx2-tool-card:hover {
+    border-color: #3b82f6;
+}
+
+body.dark-mode .hub-game-title,
+body.dark-mode .rsx2-section-header h2,
+body.dark-mode .rsx2-full-name {
+    color: #f4f4f6;
+}
+
+body.dark-mode .hub-game-desc,
+body.dark-mode .rsx2-tool-desc {
+    color: #a1a1aa;
+}
+
+body.dark-mode .hub-game-badge.is-woa,
+body.dark-mode .rsx2-cat-pill.is-main {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+}
+
+body.dark-mode .hub-game-badge.is-rsx2 {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+}
+
+body.dark-mode .rsx2-cat-pill.is-sub {
+    background-color: rgba(139, 92, 246, 0.22);
+    color: #c4b5fd;
+}
+
+body.dark-mode .rsx2-tab-btn {
+    background-color: #1c1c21;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #d4d4d8;
+}
+
+body.dark-mode .rsx2-tab-btn.is-active {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+body.dark-mode .rsx2-section-tag {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #a1a1aa;
+}
+
+body.dark-mode .rsx2-short-badge {
+    background-color: #27272f;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.dark-mode .rsx2-copy-btn {
+    background-color: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #93c5fd;
+}
+
+body.dark-mode .rsx2-copy-btn:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
